@@ -157,3 +157,42 @@ var gymRanks = map[string]int{
 	"inventory-latency-jitter-checkout-deploy": 1,
 	"inventory-pod-kill-checkout-deploy":       1,
 }
+
+// TestGymReplayWithLearnedPriors checks the scorecard row for the priors
+// learned on tuning and held-out. No rank moved, in any group (incident-cli's
+// ADR 0008).
+func TestGymReplayWithLearnedPriors(t *testing.T) {
+	incident := os.Getenv("INCIDENT_CLI")
+	if incident == "" {
+		t.Skip("set INCIDENT_CLI to replay the gym recordings")
+	}
+	for _, bin := range []string{"prometheus", "promtool"} {
+		if _, err := exec.LookPath(bin); err != nil {
+			t.Skipf("%s is not on PATH", bin)
+		}
+	}
+	results := filepath.Join(t.TempDir(), "results.json")
+	var out, errOut bytes.Buffer
+	err := run(context.Background(), []string{"gym", "replay",
+		"--recordings", "../../gym/recordings", "--gym", "../../gym",
+		"--incident-cli", incident, "--out", results,
+		"--priors", "../../gym/priors-learned.json"}, &out, &errOut)
+	require.NoError(t, err, errOut.String())
+	assert.Contains(t, out.String(), "baseline (priors priors-learned.json), held-out-2")
+
+	b, err := os.ReadFile(results)
+	require.NoError(t, err)
+	var doc struct {
+		Graded []struct {
+			Scenario string `json:"scenario"`
+			Rank     int    `json:"rank"`
+		} `json:"graded"`
+	}
+	require.NoError(t, json.Unmarshal(b, &doc))
+	got := map[string]int{}
+	for _, g := range doc.Graded {
+		got[g.Scenario] = g.Rank
+	}
+	assert.Equal(t, gymRanks, got, "the learned priors moved a rank")
+	assert.True(t, bytes.Contains(b, []byte(`"type_prior": 0.5455`)), "incident-cli must use the learned deploy prior")
+}

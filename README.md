@@ -215,6 +215,7 @@ held-out set judges the rules as they are now.
 | baseline | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 1.000 |
 | baseline, no graph | 0.000 | 0.100 | 0.000 | 0.375 | 0.125 | 0.000 | 1.000 |
 | baseline, graph missing one edge | 0.400 | 0.500 | 0.500 | 1.000 | 0.729 | 0.500 | 1.000 |
+| baseline, priors learned on tuning and held-out | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 1.000 |
 | claude-opus-5-5 | not run yet | | | | | | |
 
 The distraction column counts held-out-2 scenarios only. The missing-edge
@@ -310,14 +311,46 @@ held. [ADR 0005](docs/adr/0005-second-held-out-set.md) has every scenario.
   checkout. The rule that ranks a change above the anomaly it explains put
   the flag first, and the cause second. The prediction said so.
 - 600ms on inventory also broke its health probes, which time out after 1s.
-  kubelet restarted the containers, and every order failed. The walk still went to
-  inventory, but the scenario tested the error path more than the hop check.
+  kubelet restarted the containers, and every order failed. The walk still
+  went to inventory, but the scenario tested the error path more than the
+  hop check.
 
 All 23 recordings have now shaped or judged the rules. The next change to
 incident-cli needs a third held-out set.
 
-The test for the committed recordings pins every scenario's rank. A change
-to incident-cli that moves one fails CI until the scorecard moves with it.
+### Learning the type priors
+
+incident-cli scores each candidate partly by its type, with hand-set priors.
+Every gym run has a known cause, so the gym can label every candidate.
+
+```bash
+go run ./cmd/platform-mcp gym replay --incident-cli incident --labels gym/labels.json
+incident priors fit --labels gym/labels.json --groups tuning,held-out --out gym/priors-learned.json
+go run ./cmd/platform-mcp gym replay --incident-cli incident --priors gym/priors-learned.json
+```
+
+A candidate is a cause when citing it would count as right. We fitted on
+tuning and held-out, and pushed the file with predictions before any replay
+used it (commit 2ced058). Held-out-2 tests it.
+
+The fit lowered deploys from 0.90 to 0.545, and flags from 0.80 to 0.50.
+Most gym deploys and every gym flag are distractions we planted, so the fit
+learned our mix. No rank moved in any group, so the scorecard row is the same
+as the baseline's. The cascade pass decides the gym's ranks. The priors
+lowered every score, but no gap closed enough to swap two candidates. On
+incident-cli's synthetic
+benchmark, where most causes are deploys, the learned priors did worse.
+incident-cli keeps its built-in priors as the default
+([its ADR 0008](https://github.com/jamespham8929/incident-cli/blob/main/docs/adr/0008-learning-the-type-priors.md)).
+
+To test priors at all, the gym needs scenarios where the type decides the
+rank, such as two changes on the faulty service where only one is the cause.
+
+The tests for the committed recordings pin every scenario's rank, with the
+built-in priors and with the learned ones. A change to incident-cli that
+moves one fails CI until the scorecard moves with it. They also check that
+`gym/labels.json` and `gym/priors-learned.json` match what the recordings
+give.
 
 ## Layout
 
