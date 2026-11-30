@@ -87,13 +87,26 @@ jobs:
         working-directory: platform-mcp
         run: |
           rm -rf "$RUNNER_TEMP/recordings"
+          set +e
           "$RUNNER_TEMP/platform-mcp" gym record \
             --out "$RUNNER_TEMP/recordings" \
             --chart ../gitops-platform-demo/charts/sample-service \
-            --warmup "${{ inputs.warmup || '95m' }}"
+            --warmup "${{ inputs.warmup || '95m' }}" 2>&1 | tee "$RUNNER_TEMP/record.log"
+          status=${PIPESTATUS[0]}
+          # Job logs need a sign-in to read, but annotations do not. So name
+          # each scenario that failed, with its reason.
+          grep 'msg="scenario failed"' "$RUNNER_TEMP/record.log" |
+            sed -E 's/.*scenario=([^ ]+) error=(.*)/::error title=\1 did not record::\2/'
+          exit "$status"
       - name: Replay the new recordings
+        # One scenario that does not page should not hide the others' scores.
+        if: always()
         working-directory: platform-mcp
         run: |
+          if [ -z "$(ls "$RUNNER_TEMP/recordings" 2> /dev/null)" ]; then
+            echo "nothing was recorded"
+            exit 0
+          fi
           {
             echo '```'
             "$RUNNER_TEMP/platform-mcp" gym replay --recordings "$RUNNER_TEMP/recordings" --incident-cli "$RUNNER_TEMP/incident"
