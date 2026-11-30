@@ -2,6 +2,48 @@
   "schema": "incident-cli/labeled-runs/v1",
   "runs": [
     {
+      "id": "checkout-bad-config-60s-deploy",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033940",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033940",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796034000",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033940",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "config-checkout-c80e41",
+          "source": "config_change",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "deploy-checkout-ce989e",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
       "id": "checkout-bad-deploy",
       "group": "tuning",
       "events": [
@@ -39,6 +81,144 @@
           "id": "flag-inventory-fdaaf8",
           "source": "feature_flag",
           "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-bad-deploy-60s-config",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033986",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033986",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796033986",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033986",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "config-checkout-e4bf3a",
+          "source": "config_change",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "deploy-checkout-9f1c17",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": true
+        }
+      ]
+    },
+    {
+      "id": "checkout-config-10s-bad-deploy",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033962",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033962",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796033962",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796034022",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033962",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "config-checkout-a6754f",
+          "source": "config_change",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "deploy-checkout-66dab6",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": true
+        }
+      ]
+    },
+    {
+      "id": "checkout-deploy-10s-bad-config",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033963",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033963",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796033963",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796034023",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033963",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "config-checkout-b6730b",
+          "source": "config_change",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "deploy-checkout-ded830",
+          "source": "deploy",
+          "service": "checkout",
           "cause": false
         }
       ]
@@ -680,6 +860,78 @@
       ]
     },
     {
+      "id": "frontend-config-60s-bad-deploy",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:frontend:1796033999",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796034059",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796034059",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "config-frontend-a03492",
+          "source": "config_change",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "deploy-frontend-be1880",
+          "source": "deploy",
+          "service": "frontend",
+          "cause": true
+        }
+      ]
+    },
+    {
+      "id": "frontend-deploy-60s-bad-config",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:frontend:1796034000",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796034060",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796034060",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "config-frontend-9537a6",
+          "source": "config_change",
+          "service": "frontend",
+          "cause": true
+        },
+        {
+          "id": "deploy-frontend-f6ff84",
+          "source": "deploy",
+          "service": "frontend",
+          "cause": false
+        }
+      ]
+    },
+    {
       "id": "frontend-latency",
       "group": "held-out",
       "events": [
@@ -723,6 +975,54 @@
           "id": "deploy-checkout-82c407",
           "source": "deploy",
           "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-bad-config-10s-deploy",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033956",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033956",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:inventory:1796033956",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033956",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1796033956",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "config-inventory-53b443",
+          "source": "config_change",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-inventory-4fcea5",
+          "source": "deploy",
+          "service": "inventory",
           "cause": false
         }
       ]
@@ -772,6 +1072,54 @@
           "source": "feature_flag",
           "service": "frontend",
           "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-bad-deploy-10s-config",
+      "group": "priors",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796033952",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796033952",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:inventory:1796034012",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796033952",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1796034012",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "config-inventory-78af53",
+          "source": "config_change",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-inventory-d3c326",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": true
         }
       ]
     },

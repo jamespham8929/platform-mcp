@@ -1,0 +1,24 @@
+[
+  {
+    "id": "config-checkout-c80e41",
+    "source": "config_change",
+    "service": "checkout",
+    "title": "checkout: config tax-mode set to per-line",
+    "timestamp": "2026-11-30T10:18:09Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "c80e41"
+    }
+  },
+  {
+    "id": "deploy-checkout-ce989e",
+    "source": "deploy",
+    "service": "checkout",
+    "title": "checkout v3.4.4: tidy the error messages",
+    "timestamp": "2026-11-30T10:19:09Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "ce989e"
+    }
+  }
+]

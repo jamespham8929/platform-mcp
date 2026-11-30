@@ -1,0 +1,56 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-deploy-10s-bad-config",
+    "description": "No chaos. checkout deploys a harmless build. Ten seconds later, a config change on checkout turns on a code path that fails 30% of orders. Only the type of change and ten seconds tell the two apart.",
+    "paged_service": "frontend",
+    "changes": [
+      {
+        "name": "harmless-deploy",
+        "at_seconds": -10,
+        "kind": "deploy",
+        "service": "checkout",
+        "title": "checkout v3.4.3: update the logging library"
+      },
+      {
+        "name": "bad-config",
+        "at_seconds": 0,
+        "kind": "config_change",
+        "service": "checkout",
+        "title": "checkout: config order-validation set to strict",
+        "set": {
+          "failureRate": "0.3"
+        }
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "change": "bad-config"
+        }
+      ]
+    },
+    "group": "priors"
+  },
+  "namespace": "gym-checkout-deploy-10s-bad-config",
+  "shop_started": "2026-11-30T08:43:08Z",
+  "detected_at": "2026-11-30T10:23:23Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T08:43:08Z",
+  "series_to": "2026-11-30T02:24:23-08:00",
+  "series": 240,
+  "samples": 69192,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-config",
+        "evidence_id": "event:config-checkout-b6730b"
+      }
+    ],
+    "distractors": [
+      "event:deploy-checkout-ded830"
+    ]
+  }
+}

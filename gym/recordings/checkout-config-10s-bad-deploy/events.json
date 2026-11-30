@@ -1,0 +1,24 @@
+[
+  {
+    "id": "config-checkout-a6754f",
+    "source": "config_change",
+    "service": "checkout",
+    "title": "checkout: config log-sampling turned on",
+    "timestamp": "2026-11-30T10:18:11Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "flag": "log-sampling"
+    }
+  },
+  {
+    "id": "deploy-checkout-66dab6",
+    "source": "deploy",
+    "service": "checkout",
+    "title": "checkout v3.5.0: batch the inventory lookups",
+    "timestamp": "2026-11-30T10:18:21Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "66dab6"
+    }
+  }
+]

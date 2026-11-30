@@ -1,0 +1,57 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-config-10s-bad-deploy",
+    "description": "No chaos. A harmless config change sets a key on checkout. Ten seconds later, checkout deploys a build that fails 30% of orders. Only the type of change and ten seconds tell the two apart.",
+    "paged_service": "frontend",
+    "changes": [
+      {
+        "name": "harmless-config",
+        "at_seconds": -10,
+        "kind": "config_change",
+        "service": "checkout",
+        "title": "checkout: config log-sampling turned on",
+        "flag": "log-sampling"
+      },
+      {
+        "name": "bad-deploy",
+        "at_seconds": 0,
+        "kind": "deploy",
+        "service": "checkout",
+        "title": "checkout v3.5.0: batch the inventory lookups",
+        "set": {
+          "failureRate": "0.3"
+        }
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "change": "bad-deploy"
+        }
+      ]
+    },
+    "group": "priors"
+  },
+  "namespace": "gym-checkout-config-10s-bad-deploy",
+  "shop_started": "2026-11-30T08:43:07Z",
+  "detected_at": "2026-11-30T10:23:22Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T08:43:07Z",
+  "series_to": "2026-11-30T02:24:22-08:00",
+  "series": 241,
+  "samples": 69900,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-deploy",
+        "evidence_id": "event:deploy-checkout-66dab6"
+      }
+    ],
+    "distractors": [
+      "event:config-checkout-a6754f"
+    ]
+  }
+}

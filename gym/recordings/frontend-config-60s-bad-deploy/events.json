@@ -1,0 +1,24 @@
+[
+  {
+    "id": "config-frontend-a03492",
+    "source": "config_change",
+    "service": "frontend",
+    "title": "frontend: config banner-text changed",
+    "timestamp": "2026-11-30T10:18:13Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "flag": "banner-text"
+    }
+  },
+  {
+    "id": "deploy-frontend-be1880",
+    "source": "deploy",
+    "service": "frontend",
+    "title": "frontend v5.2.0: new order form",
+    "timestamp": "2026-11-30T10:19:13Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "be1880"
+    }
+  }
+]

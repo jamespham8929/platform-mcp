@@ -1,0 +1,56 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-bad-config-60s-deploy",
+    "description": "No chaos. A config change on checkout turns on a code path that fails 30% of orders. A minute later, checkout deploys a harmless build. Here the cause is the earlier change.",
+    "paged_service": "frontend",
+    "changes": [
+      {
+        "name": "bad-config",
+        "at_seconds": 0,
+        "kind": "config_change",
+        "service": "checkout",
+        "title": "checkout: config tax-mode set to per-line",
+        "set": {
+          "failureRate": "0.3"
+        }
+      },
+      {
+        "name": "harmless-deploy",
+        "at_seconds": 60,
+        "kind": "deploy",
+        "service": "checkout",
+        "title": "checkout v3.4.4: tidy the error messages"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "change": "bad-config"
+        }
+      ]
+    },
+    "group": "priors"
+  },
+  "namespace": "gym-checkout-bad-config-60s-deploy",
+  "shop_started": "2026-11-30T08:43:05Z",
+  "detected_at": "2026-11-30T10:23:00Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T08:43:05Z",
+  "series_to": "2026-11-30T02:24:00-08:00",
+  "series": 300,
+  "samples": 69729,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-config",
+        "evidence_id": "event:config-checkout-c80e41"
+      }
+    ],
+    "distractors": [
+      "event:deploy-checkout-ce989e"
+    ]
+  }
+}

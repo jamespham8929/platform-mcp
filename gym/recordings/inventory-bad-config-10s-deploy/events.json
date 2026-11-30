@@ -1,0 +1,24 @@
+[
+  {
+    "id": "config-inventory-53b443",
+    "source": "config_change",
+    "service": "inventory",
+    "title": "inventory: config reservation-mode set to strict",
+    "timestamp": "2026-11-30T10:18:15Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "53b443"
+    }
+  },
+  {
+    "id": "deploy-inventory-4fcea5",
+    "source": "deploy",
+    "service": "inventory",
+    "title": "inventory v2.8.1: update the metrics library",
+    "timestamp": "2026-11-30T10:18:25Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "4fcea5"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "deploy-inventory-d3c326",
+    "source": "deploy",
+    "service": "inventory",
+    "title": "inventory v2.9.0: add a stock cache",
+    "timestamp": "2026-11-30T10:18:16Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "d3c326"
+    }
+  },
+  {
+    "id": "config-inventory-78af53",
+    "source": "config_change",
+    "service": "inventory",
+    "title": "inventory: config audit-log turned on",
+    "timestamp": "2026-11-30T10:18:26Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "flag": "audit-log"
+    }
+  }
+]

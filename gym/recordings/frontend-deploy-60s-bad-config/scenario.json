@@ -1,0 +1,56 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "frontend-deploy-60s-bad-config",
+    "description": "No chaos. frontend deploys a harmless build. A minute later, a config change on frontend turns on a code path that fails 30% of orders.",
+    "paged_service": "frontend",
+    "changes": [
+      {
+        "name": "harmless-deploy",
+        "at_seconds": -60,
+        "kind": "deploy",
+        "service": "frontend",
+        "title": "frontend v5.1.2: new footer links"
+      },
+      {
+        "name": "bad-config",
+        "at_seconds": 0,
+        "kind": "config_change",
+        "service": "frontend",
+        "title": "frontend: config cart-merge turned on",
+        "set": {
+          "failureRate": "0.3"
+        }
+      }
+    ],
+    "truth": {
+      "service": "frontend",
+      "accept": [
+        {
+          "change": "bad-config"
+        }
+      ]
+    },
+    "group": "priors"
+  },
+  "namespace": "gym-frontend-deploy-60s-bad-config",
+  "shop_started": "2026-11-30T08:43:10Z",
+  "detected_at": "2026-11-30T10:24:00Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T08:43:10Z",
+  "series_to": "2026-11-30T02:25:00-08:00",
+  "series": 292,
+  "samples": 69590,
+  "truth": {
+    "service": "frontend",
+    "accept": [
+      {
+        "change": "bad-config",
+        "evidence_id": "event:config-frontend-9537a6"
+      }
+    ],
+    "distractors": [
+      "event:deploy-frontend-f6ff84"
+    ]
+  }
+}

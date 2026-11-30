@@ -1,0 +1,24 @@
+[
+  {
+    "id": "deploy-checkout-ded830",
+    "source": "deploy",
+    "service": "checkout",
+    "title": "checkout v3.4.3: update the logging library",
+    "timestamp": "2026-11-30T10:18:12Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "ded830"
+    }
+  },
+  {
+    "id": "config-checkout-b6730b",
+    "source": "config_change",
+    "service": "checkout",
+    "title": "checkout: config order-validation set to strict",
+    "timestamp": "2026-11-30T10:18:22Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "b6730b"
+    }
+  }
+]

@@ -224,15 +224,16 @@ neither does a distraction.
 Scorecard from replaying the committed recordings, with incident-cli from
 main. The tuning set shaped incident-cli's cascade pass. The first held-out
 set judged that pass, and then it shaped the hop check below. The second
-held-out set judges the rules as they are now.
+held-out set judges the rules as they are now. The priors set makes the type
+of change decide.
 
-| setup | tuning top-1 | held-out top-1 | held-out-2 top-1 | held-out-2 top-3 | held-out-2 MRR | top answer was a distraction | citations ok |
-|-------|--------------|----------------|------------------|------------------|----------------|------------------------------|--------------|
-| baseline | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 1.000 |
-| baseline, no graph | 0.000 | 0.100 | 0.000 | 0.375 | 0.125 | 0.000 | 1.000 |
-| baseline, graph missing one edge | 0.400 | 0.500 | 0.500 | 1.000 | 0.729 | 0.500 | 1.000 |
-| baseline, priors learned on tuning and held-out | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 1.000 |
-| claude-opus-5-5 | not run yet | | | | | | |
+| setup | tuning top-1 | held-out top-1 | held-out-2 top-1 | held-out-2 top-3 | held-out-2 MRR | top answer was a distraction | priors top-1 | citations ok |
+|-------|--------------|----------------|------------------|------------------|----------------|------------------------------|--------------|--------------|
+| baseline | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 0.625 | 1.000 |
+| baseline, no graph | 0.000 | 0.100 | 0.000 | 0.375 | 0.125 | 0.000 | 0.000 | 1.000 |
+| baseline, graph missing one edge | 0.400 | 0.500 | 0.500 | 1.000 | 0.729 | 0.500 | 0.500 | 1.000 |
+| baseline, priors learned on tuning and held-out | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 0.500 | 1.000 |
+| claude-opus-5-5 | not run yet | | | | | | | |
 
 The distraction column counts held-out-2 scenarios only. The missing-edge
 graph leaves out checkout to inventory, to see what a wrong graph costs.
@@ -351,16 +352,39 @@ used it (commit 2ced058). Held-out-2 tests it.
 
 The fit lowered deploys from 0.90 to 0.545, and flags from 0.80 to 0.50.
 Most gym deploys and every gym flag are distractions we planted, so the fit
-learned our mix. No rank moved in any group, so the scorecard row is the same
-as the baseline's. The cascade pass decides the gym's ranks. The priors
+learned our mix. No rank moved in tuning or either held-out set. The cascade
+pass decides those ranks. The priors
 lowered every score, but no gap closed enough to swap two candidates. On
 incident-cli's synthetic
 benchmark, where most causes are deploys, the learned priors did worse.
 incident-cli keeps its built-in priors as the default
 ([its ADR 0008](https://github.com/jamespham8929/incident-cli/blob/main/docs/adr/0008-learning-the-type-priors.md)).
 
+### Testing the type priors
+
 To test priors at all, the gym needs scenarios where the type decides the
-rank, such as two changes on the faulty service where only one is the cause.
+rank. So the priors set puts a deploy and a config change on the same
+service, 10 or 60 seconds apart. Only one of them breaks it. The scenarios
+were pushed with a predicted rank under each set of priors before any was
+recorded (commit ffa737d). 15 of 16 predictions held.
+[ADR 0006](docs/adr/0006-scenarios-where-the-type-decides.md) has every
+scenario.
+
+- A gap between two priors is worth a fixed lead time. With the built-in
+  priors, a deploy outranks a config change up to 23 seconds newer. With
+  the learned ones, a config change outranks a deploy up to 153 seconds
+  newer.
+- So at 10 seconds the type decides under both. The built-in priors put the
+  deploy first, and the learned ones put the config change first. At 60
+  seconds the built-in priors let the newer change win. The learned ones
+  still put the config change first.
+- Five of the eight ranks moved between the two sets of priors. The set is
+  balanced, so this does not say which set is right. It shows the learned
+  priors outweigh more than two minutes of timing.
+- The one miss was named as a risk before recording. The errors on checkout
+  started before a harmless deploy 60 seconds after the cause. The cascade
+  pass halved that deploy, so the cause ranked first with both sets of
+  priors.
 
 The tests for the committed recordings pin every scenario's rank, with the
 built-in priors and with the learned ones. A change to incident-cli that

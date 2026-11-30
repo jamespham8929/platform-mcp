@@ -1,0 +1,57 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "inventory-bad-deploy-10s-config",
+    "description": "No chaos. inventory deploys a build that fails 30% of reservations. Ten seconds later, a harmless config change sets a key on inventory. Here the cause is the earlier change.",
+    "paged_service": "frontend",
+    "changes": [
+      {
+        "name": "bad-deploy",
+        "at_seconds": 0,
+        "kind": "deploy",
+        "service": "inventory",
+        "title": "inventory v2.9.0: add a stock cache",
+        "set": {
+          "failureRate": "0.3"
+        }
+      },
+      {
+        "name": "harmless-config",
+        "at_seconds": 10,
+        "kind": "config_change",
+        "service": "inventory",
+        "title": "inventory: config audit-log turned on",
+        "flag": "audit-log"
+      }
+    ],
+    "truth": {
+      "service": "inventory",
+      "accept": [
+        {
+          "change": "bad-deploy"
+        }
+      ]
+    },
+    "group": "priors"
+  },
+  "namespace": "gym-inventory-bad-deploy-10s-config",
+  "shop_started": "2026-11-30T08:43:12Z",
+  "detected_at": "2026-11-30T10:23:12Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T08:43:12Z",
+  "series_to": "2026-11-30T02:24:12-08:00",
+  "series": 218,
+  "samples": 69183,
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "change": "bad-deploy",
+        "evidence_id": "event:deploy-inventory-d3c326"
+      }
+    ],
+    "distractors": [
+      "event:config-inventory-78af53"
+    ]
+  }
+}

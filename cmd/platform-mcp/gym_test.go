@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -156,11 +157,39 @@ var gymRanks = map[string]int{
 	"inventory-latency-600ms-checkout-flag":    1,
 	"inventory-latency-jitter-checkout-deploy": 1,
 	"inventory-pod-kill-checkout-deploy":       1,
+	// Priors. Two changes hit one service, so the type prior decides the
+	// rank (ADR 0006). The built-in priors favor a deploy when the changes
+	// are 10 seconds apart. At 60 seconds the later change wins. In
+	// checkout-bad-config-60s-deploy the errors started before the harmless
+	// deploy, so that deploy was scaled down and the cause won.
+	"checkout-bad-config-60s-deploy":  1,
+	"checkout-bad-deploy-60s-config":  2,
+	"checkout-config-10s-bad-deploy":  1,
+	"checkout-deploy-10s-bad-config":  2,
+	"frontend-config-60s-bad-deploy":  1,
+	"frontend-deploy-60s-bad-config":  1,
+	"inventory-bad-config-10s-deploy": 2,
+	"inventory-bad-deploy-10s-config": 1,
 }
 
-// TestGymReplayWithLearnedPriors checks the scorecard row for the priors
-// learned on tuning and held-out. No rank moved, in any group (incident-cli's
-// ADR 0008).
+// learnedRanks is gymRanks under gym/priors-learned.json. Only the priors
+// group moves. The learned priors favor a config change over a deploy by
+// enough to outweigh both gaps, so the config change always ranks first.
+func learnedRanks() map[string]int {
+	ranks := maps.Clone(gymRanks)
+	maps.Copy(ranks, map[string]int{
+		"checkout-config-10s-bad-deploy":  2,
+		"checkout-deploy-10s-bad-config":  1,
+		"frontend-config-60s-bad-deploy":  2,
+		"inventory-bad-config-10s-deploy": 1,
+		"inventory-bad-deploy-10s-config": 2,
+	})
+	return ranks
+}
+
+// TestGymReplayWithLearnedPriors checks the scorecard rows for the priors
+// learned on tuning and held-out. No rank moved outside the priors group
+// (incident-cli's ADR 0008). Five ranks moved inside it (ADR 0006).
 func TestGymReplayWithLearnedPriors(t *testing.T) {
 	incident := os.Getenv("INCIDENT_CLI")
 	if incident == "" {
@@ -193,6 +222,6 @@ func TestGymReplayWithLearnedPriors(t *testing.T) {
 	for _, g := range doc.Graded {
 		got[g.Scenario] = g.Rank
 	}
-	assert.Equal(t, gymRanks, got, "the learned priors moved a rank")
+	assert.Equal(t, learnedRanks(), got, "the learned priors moved a rank")
 	assert.True(t, bytes.Contains(b, []byte(`"type_prior": 0.5455`)), "incident-cli must use the learned deploy prior")
 }
