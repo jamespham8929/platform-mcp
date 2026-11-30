@@ -51,31 +51,24 @@ func syntheticRecording(t *testing.T) Loaded {
 	start := detected.Add(-96 * time.Minute)
 	shift := detected.Add(-6 * time.Minute)
 
-	les := []string{"0.005", "0.5", "+Inf"}
-	buckets := map[string]*Series{}
-	for _, le := range les {
-		buckets[le] = &Series{Labels: map[string]string{
-			"__name__": "upstream_request_duration_seconds_bucket", "namespace": "gym-synthetic",
-			"service": "checkout", "upstream": "inventory", "le": le,
-		}}
+	labels := func(name string) map[string]string {
+		return map[string]string{"__name__": name, "namespace": "gym-synthetic", "service": "checkout", "upstream": "inventory"}
 	}
-	counts := map[string]int{}
+	sum := Series{Labels: labels("upstream_request_duration_seconds_sum")}
+	count := Series{Labels: labels("upstream_request_duration_seconds_count")}
+	var total, waited float64
 	for ts := start; !ts.After(detected.Add(time.Minute)); ts = ts.Add(15 * time.Second) {
-		for _, le := range les {
-			if le != "0.005" || ts.Before(shift) {
-				counts[le] += 100
-			}
-			b := buckets[le]
-			b.Samples = append(b.Samples, Sample{
-				Time:  json.Number(strconv.FormatInt(ts.Unix(), 10)),
-				Value: strconv.Itoa(counts[le]),
-			})
+		latency := 0.005
+		if !ts.Before(shift) {
+			latency = 0.4
 		}
+		total += 100
+		waited += 100 * latency
+		at := json.Number(strconv.FormatInt(ts.Unix(), 10))
+		sum.Samples = append(sum.Samples, Sample{Time: at, Value: strconv.FormatFloat(waited, 'f', -1, 64)})
+		count.Samples = append(count.Samples, Sample{Time: at, Value: strconv.FormatFloat(total, 'f', -1, 64)})
 	}
-	var series []Series
-	for _, le := range les {
-		series = append(series, *buckets[le])
-	}
+	series := []Series{sum, count}
 	var gz bytes.Buffer
 	zw := gzip.NewWriter(&gz)
 	n, err := WriteOpenMetrics(zw, series)
@@ -131,7 +124,7 @@ func TestReplayFindsTheUpstreamAnomaly(t *testing.T) {
 		if ev.Source == "metric_anomaly" {
 			anomaly = id
 			assert.Equal(t, "inventory", ev.Service, "upstream latency is reported under the upstream")
-			assert.Equal(t, "upstream_p99_latency", ev.Query)
+			assert.Equal(t, "upstream_mean_latency", ev.Query)
 		}
 	}
 	require.NotEmpty(t, anomaly, "no anomaly found; evidence: %v", g.Result.Evidence)
@@ -225,14 +218,18 @@ func TestScoreByGroup(t *testing.T) {
 		{Recording: Recording{Definition: Definition{Name: "a"}}},
 		{Recording: Recording{Definition: Definition{Name: "b", Group: GroupHeldOut}}},
 		{Recording: Recording{Definition: Definition{Name: "c", Group: GroupHeldOut}}},
+		{Recording: Recording{Definition: Definition{Name: "d", Group: "held-out-10"}}},
+		{Recording: Recording{Definition: Definition{Name: "e", Group: "held-out-2"}}},
 	}
-	graded := []eval.Graded{{Scenario: "a", Rank: 1}, {Scenario: "b", Rank: 1}, {Scenario: "c", Rank: 0}}
+	graded := []eval.Graded{{Scenario: "a", Rank: 1}, {Scenario: "b", Rank: 1}, {Scenario: "c", Rank: 0}, {Scenario: "d", Rank: 0}, {Scenario: "e", Rank: 1}}
 	scores := ScoreByGroup("baseline", "", recs, graded)
-	require.Len(t, scores, 2)
+	require.Len(t, scores, 4)
 	assert.Equal(t, "baseline, tuning", scores[0].Setup)
 	assert.Equal(t, 1, scores[0].Scenarios)
 	assert.Equal(t, 1.0, scores[0].Top1)
 	assert.Equal(t, "baseline, held-out", scores[1].Setup)
 	assert.Equal(t, 0.5, scores[1].Top1)
+	assert.Equal(t, "baseline, held-out-2", scores[2].Setup)
+	assert.Equal(t, "baseline, held-out-10", scores[3].Setup)
 	assert.Len(t, ScoreByGroup("baseline", "", recs[:1], graded[:1]), 1)
 }

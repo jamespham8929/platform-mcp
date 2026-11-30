@@ -79,11 +79,12 @@ func TestGymReplayOfTheCommittedRecordings(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, json.Unmarshal(b, &doc))
 
-	// The README scorecard and ADR 0004 report these ranks. The tuning
-	// scenarios shaped incident-cli's cascade rules (its ADR 0006), so they
-	// should stay at 1. The held-out ranks are what the rules got on
-	// incidents they were not written for. If a change to incident-cli moves
-	// any rank, update the scorecard and the ADR with it.
+	// The README scorecard reports these ranks. The tuning set shaped
+	// incident-cli's cascade pass (its ADR 0006). The first held-out set
+	// judged that pass (ADR 0004), then shaped the hop check (incident-cli's
+	// ADR 0007). Later held-out sets judge the rules they were not written
+	// for. If a change to incident-cli moves any rank, update the scorecard
+	// and the ADRs with it.
 	got := map[string]int{}
 	for _, g := range doc.Graded {
 		got[g.Scenario] = g.Rank
@@ -93,6 +94,7 @@ func TestGymReplayOfTheCommittedRecordings(t *testing.T) {
 	// The reason each symptom was scaled down must reach the tool output,
 	// because that is what an agent reads.
 	assert.True(t, bytes.Contains(b, []byte("explained by anomalies on")), "cascade reasons must reach the MCP tool output")
+	assert.True(t, bytes.Contains(b, []byte("adds to mean_latency on both sides of itself")), "the hop check must reach the MCP tool output")
 	dirs, err := os.ReadDir("../../gym/recordings")
 	require.NoError(t, err)
 	assert.Equal(t, len(dirs), doc.Score.Scenarios, "every recording was replayed")
@@ -110,8 +112,8 @@ var gymRanks = map[string]int{
 	"inventory-latency-deploy-after":     1,
 	"inventory-pod-kill-frontend-deploy": 1,
 	// Held-out.
-	"checkout-latency":                         0,
-	"checkout-latency-inventory-deploy":        0,
+	"checkout-latency":                         1,
+	"checkout-latency-inventory-deploy":        1,
 	"checkout-pod-kill-inventory-deploy-after": 1,
 	"checkout-timeout-config":                  0,
 	"frontend-bad-deploy":                      1,

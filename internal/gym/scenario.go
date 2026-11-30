@@ -33,8 +33,10 @@ type Definition struct {
 	Changes      []Change `json:"changes,omitempty"`
 	Truth        TruthDef `json:"truth"`
 	// Group says how the scenario is used. "tuning" scenarios shaped
-	// incident-cli's rules. "held-out" scenarios were written and pushed
-	// before anyone saw how an investigator does on them.
+	// incident-cli's rules. A "held-out" group was written and pushed before
+	// anyone saw how an investigator does on it. Later held-out sets are
+	// "held-out-2" and so on, because a fix tuned on one set needs a new set
+	// to judge it.
 	Group string `json:"group,omitempty"`
 }
 
@@ -104,6 +106,9 @@ const (
 // The shop every scenario runs on. gym/up.sh deploys it.
 var shopServices = map[string]bool{"frontend": true, "checkout": true, "inventory": true, "recommendations": true}
 
+// A held-out group is "held-out", then "held-out-2" and so on.
+var groupPattern = regexp.MustCompile(`^held-out(-[2-9]|-[1-9][0-9]+)?$`)
+
 // A namespace name is "gym-" plus the scenario name, so the name must fit.
 var namePattern = regexp.MustCompile(`^[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?$`)
 
@@ -163,10 +168,8 @@ func (d Definition) Validate() error {
 	if d.Fault == nil && len(d.Changes) == 0 {
 		bad("a scenario needs a fault or a change")
 	}
-	switch d.Group {
-	case "", GroupTuning, GroupHeldOut:
-	default:
-		bad("group %q is not tuning or held-out", d.Group)
+	if d.Group != "" && d.Group != GroupTuning && !groupPattern.MatchString(d.Group) {
+		bad("group %q is not tuning, held-out or held-out-<n>", d.Group)
 	}
 	if !shopServices[d.Truth.Service] {
 		bad("truth service %q is not a shop service", d.Truth.Service)

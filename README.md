@@ -197,12 +197,13 @@ or cites the change that caused it. A symptom on frontend does not count, and
 neither does a distraction.
 
 Scorecard from replaying the committed recordings, with incident-cli from
-main. The tuning scenarios shaped incident-cli's rules, so the held-out
-columns are the ones to read.
+main. The tuning set shaped incident-cli's cascade pass. The first held-out
+set judged that pass, and then it shaped the hop check below. So neither set
+can judge the rules as they are now. A second held-out set is next.
 
 | setup | tuning top-1 | held-out top-1 | held-out top-3 | held-out MRR | top answer was a distraction | citations ok |
 |-------|--------------|----------------|----------------|--------------|------------------------------|--------------|
-| baseline | 1.000 | 0.500 | 0.700 | 0.583 | 0.400 | 1.000 |
+| baseline | 1.000 | 0.700 | 0.900 | 0.783 | 0.300 | 1.000 |
 | baseline, no graph | 0.000 | 0.100 | 0.400 | 0.217 | 0.100 | 1.000 |
 | baseline, graph missing one edge | 0.400 | 0.500 | 0.900 | 0.667 | 0.200 | 1.000 |
 | claude-opus-5-5 | not run yet | | | | | |
@@ -263,6 +264,26 @@ baseline named the cause first in 5 of 10, and every prediction held.
   that ranks a change above the anomaly it explains put the flag first.
 - A graph without the checkout to inventory edge also got 5 of 10, but a
   different five. Its misses are one service too shallow.
+
+### Comparing both sides of a hop
+
+The mean latency of each hop showed where the delay came from. With the
+fault on checkout, frontend waited 0.94s longer on checkout, but checkout's
+own handlers were only 0.51s slower. checkout also waited 0.51s longer on
+inventory, and inventory's handlers did not slow down at all. So checkout
+added delay on both sides of itself. With the fault on inventory, checkout's
+handlers were as slow as frontend saw them, so the delay passed through.
+
+incident-cli now compares the two sides
+([its ADR 0007](https://github.com/jamespham8929/incident-cli/blob/main/docs/adr/0007-where-a-shift-is-added.md)).
+`gym/anomaly-queries.json` marks each query that callers measure with
+`caller_view_of`. Its latency queries are means, because the p99 from the
+service's buckets reads about 0.995s for both 0.51s and 0.94s.
+
+With the hop check, the first held-out set goes from 5 of 10 to 7 of 10, and
+the tuning set stays at 5 of 5. Both checkout-latency scenarios now pass.
+frontend-latency and checkout-timeout-config still miss. In both, only one
+hop breaks, and these metrics cannot say which end of it is at fault.
 
 The test for the committed recordings pins every scenario's rank. A change
 to incident-cli that moves one fails CI until the scorecard moves with it.

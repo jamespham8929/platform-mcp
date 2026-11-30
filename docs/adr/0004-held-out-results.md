@@ -128,6 +128,9 @@ service too shallow.
   new held-out set, written and pushed before it is recorded. The gym test
   pins every scenario's rank. So a change that moves one fails CI until the
   README and this ADR say what moved.
+- incident-cli's ADR 0007 later fixed both checkout-latency misses, and this
+  set went to 7 of 10. This set shaped that fix, so ADR 0005 judges it on a
+  second held-out set.
 - The gym now records every night. The nightly scorecards show how much the
   ranks move between two recordings of the same scenario. One recording per
   scenario cannot show that.

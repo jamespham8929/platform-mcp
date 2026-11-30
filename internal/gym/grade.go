@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"slices"
+	"strconv"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -119,6 +120,15 @@ func causeKind(d Definition) string {
 	return "change"
 }
 
+// groupOrder is a held-out group's number. "held-out" is the first.
+func groupOrder(g string) int {
+	n, err := strconv.Atoi(strings.TrimPrefix(g, GroupHeldOut+"-"))
+	if err != nil {
+		return 1
+	}
+	return n
+}
+
 // PrintScore writes the summary line for one setup.
 func PrintScore(w io.Writer, s eval.Score) {
 	model := s.Model
@@ -133,19 +143,25 @@ func PrintScore(w io.Writer, s eval.Score) {
 	_ = tw.Flush()
 }
 
-// ScoreByGroup scores each scenario group on its own, in a fixed order. A
-// recording with no group counts as tuning.
+// ScoreByGroup scores each scenario group on its own. Tuning comes first, then
+// the held-out sets in the order they were written. A recording with no group
+// counts as tuning.
 func ScoreByGroup(setup, model string, recs []Loaded, graded []eval.Graded) []eval.Score {
 	group := map[string]string{}
+	names := []string{GroupTuning}
 	for _, r := range recs {
 		g := r.Definition.Group
 		if g == "" {
 			g = GroupTuning
 		}
 		group[r.Definition.Name] = g
+		if !slices.Contains(names, g) {
+			names = append(names, g)
+		}
 	}
+	slices.SortFunc(names[1:], func(a, b string) int { return groupOrder(a) - groupOrder(b) })
 	var out []eval.Score
-	for _, name := range []string{GroupTuning, GroupHeldOut} {
+	for _, name := range names {
 		var in []eval.Graded
 		for _, g := range graded {
 			if group[g.Scenario] == name {

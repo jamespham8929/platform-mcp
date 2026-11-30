@@ -329,6 +329,18 @@ func TestValidateCatchesMistakes(t *testing.T) {
 	} {
 		assert.Contains(t, err.Error(), want)
 	}
+
+	ok := Definition{Name: "ok", PagedService: "frontend", Fault: &Fault{Type: FaultPodFailure, Service: "checkout"},
+		Truth: TruthDef{Service: "checkout", Accept: []Rule{{Service: "checkout"}}}}
+	for group, valid := range map[string]bool{"": true, "tuning": true, "held-out": true, "held-out-2": true, "held-out-12": true,
+		"held-out-1": false, "held-out-02": false, "heldout": false, "held-out-x": false} {
+		ok.Group = group
+		if valid {
+			assert.NoError(t, ok.Validate(), group)
+		} else {
+			assert.ErrorContains(t, ok.Validate(), "is not tuning, held-out or held-out-<n>", group)
+		}
+	}
 }
 
 func TestRecordWaitsForTheRunRecord(t *testing.T) {
