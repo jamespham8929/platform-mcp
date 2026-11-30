@@ -1,0 +1,36 @@
+{
+  "name": "checkout-latency-checkout-flag",
+  "description": "checkout gets 400ms of network latency. A harmless checkout flag was turned on a minute before.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "checkout",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 400,
+        "jitterMs": 20,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "checkout-flag",
+      "at_seconds": -60,
+      "kind": "feature_flag",
+      "service": "checkout",
+      "flag": "gift-wrap",
+      "title": "checkout: flag gift-wrap turned on"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

@@ -305,7 +305,7 @@ func TestScenarioFilesAreValid(t *testing.T) {
 	for _, d := range defs {
 		groups[d.Group]++
 	}
-	assert.Equal(t, map[string]int{GroupTuning: 5, GroupHeldOut: 10}, groups)
+	assert.Equal(t, map[string]int{GroupTuning: 5, GroupHeldOut: 10, "held-out-2": 8}, groups)
 	for _, d := range defs {
 		// Every scenario must page on frontend, the only service the page
 		// rule in gym/shop.yaml watches.

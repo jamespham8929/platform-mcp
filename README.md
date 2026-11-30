@@ -153,8 +153,9 @@ chaos-operator injects the fault. The gym also makes the changes a real
 incident has around it, and Prometheus pages on frontend.
 
 The first five scenarios are the tuning set. They shaped incident-cli's
-cascade rules. The other ten are held out. They were written and pushed,
-with predictions, before they were recorded or replayed.
+cascade rules. The next ten are the first held-out set, and the last eight
+are the second. Each held-out set was written and pushed, with predictions,
+before it was recorded or replayed.
 
 | scenario | group | fault | distraction |
 |----------|-------|-------|-------------|
@@ -173,6 +174,14 @@ with predictions, before they were recorded or replayed.
 | checkout-timeout-config | held-out | a config change sets checkout's upstream timeout to 100us | an inventory flag turns on 2 minutes before |
 | checkout-pod-kill-inventory-deploy-after | held-out | checkout pods killed every minute | inventory deploys after the kills start |
 | inventory-pod-kill-checkout-flag | held-out | inventory pods killed every minute | a checkout flag turns on 1 minute before |
+| checkout-latency-200ms-inventory-deploy | held-out-2 | 200ms latency on checkout | inventory deploys 3 minutes before |
+| checkout-latency-checkout-flag | held-out-2 | 400ms latency on checkout | a checkout flag turns on 1 minute before |
+| checkout-latency-jitter | held-out-2 | 300ms latency on checkout, with 150ms of jitter | recommendations deploys 2 minutes before |
+| inventory-latency-jitter-checkout-deploy | held-out-2 | 400ms latency on inventory, with 200ms of jitter | checkout deploys 3 minutes before |
+| inventory-latency-600ms-checkout-flag | held-out-2 | 600ms latency on inventory | a checkout flag turns on 1 minute before |
+| checkout-pod-kill-inventory-flag | held-out-2 | checkout pods killed every minute | an inventory flag turns on 1 minute before |
+| inventory-pod-kill-checkout-deploy | held-out-2 | inventory pods killed every minute | checkout deploys 2 minutes before |
+| checkout-latency-inventory-deploy-after | held-out-2 | 400ms latency on checkout | inventory deploys 1 minute after the latency starts |
 
 In the bad deploy and config scenarios, the change is the cause. They catch
 an investigator that learned to never blame a change.

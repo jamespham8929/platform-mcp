@@ -1,0 +1,36 @@
+{
+  "name": "inventory-latency-600ms-checkout-flag",
+  "description": "inventory gets 600ms of network latency. A checkout flag was turned on a minute before.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "inventory",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 600,
+        "jitterMs": 20,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "checkout-flag",
+      "at_seconds": -60,
+      "kind": "feature_flag",
+      "service": "checkout",
+      "flag": "address-check",
+      "title": "checkout: flag address-check turned on"
+    }
+  ],
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "inventory"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

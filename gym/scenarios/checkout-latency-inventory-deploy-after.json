@@ -1,0 +1,35 @@
+{
+  "name": "checkout-latency-inventory-deploy-after",
+  "description": "checkout gets 400ms of network latency. inventory deploys a minute after the latency starts, on the service that looks slow from checkout.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "checkout",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 400,
+        "jitterMs": 20,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "inventory-deploy",
+      "at_seconds": 60,
+      "kind": "deploy",
+      "service": "inventory",
+      "title": "inventory v1.9.4: faster restocks"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

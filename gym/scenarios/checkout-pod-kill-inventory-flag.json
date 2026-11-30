@@ -1,0 +1,36 @@
+{
+  "name": "checkout-pod-kill-inventory-flag",
+  "description": "Every checkout pod is killed once a minute. An inventory flag was turned on a minute before.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "pod-failure",
+    "service": "checkout",
+    "schedule": "* * * * *",
+    "spec": {
+      "podFailure": {
+        "percentage": 100,
+        "gracePeriodSeconds": 0
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "inventory-flag",
+      "at_seconds": -60,
+      "kind": "feature_flag",
+      "service": "inventory",
+      "flag": "reserve-early",
+      "title": "inventory: flag reserve-early turned on"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

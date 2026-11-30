@@ -1,0 +1,35 @@
+{
+  "name": "checkout-latency-200ms-inventory-deploy",
+  "description": "checkout gets 200ms of network latency, half the delay of the earlier scenarios. tc on checkout also delays its calls to inventory, so inventory looks slow from checkout. inventory deployed three minutes before.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "checkout",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 200,
+        "jitterMs": 10,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "inventory-deploy",
+      "at_seconds": -180,
+      "kind": "deploy",
+      "service": "inventory",
+      "title": "inventory v1.9.3: cache stock levels"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

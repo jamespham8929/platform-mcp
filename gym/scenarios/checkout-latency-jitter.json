@@ -1,0 +1,35 @@
+{
+  "name": "checkout-latency-jitter",
+  "description": "checkout gets 300ms of network latency with 150ms of jitter, so each hop's delay moves around. An unrelated service deployed two minutes before.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "checkout",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 300,
+        "jitterMs": 150,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "recs-deploy",
+      "at_seconds": -120,
+      "kind": "deploy",
+      "service": "recommendations",
+      "title": "recommendations v2.6.0: boost new items"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}

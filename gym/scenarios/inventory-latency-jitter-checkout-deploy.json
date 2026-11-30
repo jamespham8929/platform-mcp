@@ -1,0 +1,35 @@
+{
+  "name": "inventory-latency-jitter-checkout-deploy",
+  "description": "inventory gets 400ms of network latency with 200ms of jitter. checkout deployed three minutes before. The delay passes through checkout, so checkout must not look like it adds it.",
+  "paged_service": "frontend",
+  "fault": {
+    "type": "network-latency",
+    "service": "inventory",
+    "spec": {
+      "networkLatency": {
+        "latencyMs": 400,
+        "jitterMs": 200,
+        "durationSeconds": 480
+      }
+    }
+  },
+  "changes": [
+    {
+      "name": "checkout-deploy",
+      "at_seconds": -180,
+      "kind": "deploy",
+      "service": "checkout",
+      "title": "checkout v3.4.1: new tax table"
+    }
+  ],
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "inventory"
+      }
+    ]
+  },
+  "group": "held-out-2"
+}
