@@ -27,6 +27,7 @@ func TestGymCommandErrors(t *testing.T) {
 		"no recordings":        {[]string{"gym", "replay", "--recordings", t.TempDir()}, "no recordings"},
 		"bad flag":             {[]string{"gym", "replay", "--frobnicate"}, "flag provided but not defined"},
 		"unknown investigator": {[]string{"gym", "replay", "--recordings", "../../gym/recordings", "--investigator", "oracle"}, `unknown investigator "oracle"`},
+		"labels need baseline": {[]string{"gym", "replay", "--labels", "x.json", "--investigator", "claude"}, "--labels needs --investigator baseline"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -56,10 +57,11 @@ func TestGymReplayOfTheCommittedRecordings(t *testing.T) {
 		t.Skip("no recordings yet")
 	}
 	results := filepath.Join(t.TempDir(), "results.json")
+	labels := filepath.Join(t.TempDir(), "labels.json")
 	var out, errOut bytes.Buffer
 	err := run(context.Background(), []string{"gym", "replay",
 		"--recordings", "../../gym/recordings", "--gym", "../../gym",
-		"--incident-cli", incident, "--out", results}, &out, &errOut)
+		"--incident-cli", incident, "--out", results, "--labels", labels}, &out, &errOut)
 	require.NoError(t, err, errOut.String())
 	assert.Contains(t, out.String(), "distracted")
 	assert.Contains(t, out.String(), "inventory-latency")
@@ -100,6 +102,29 @@ func TestGymReplayOfTheCommittedRecordings(t *testing.T) {
 	assert.Equal(t, len(dirs), doc.Score.Scenarios, "every recording was replayed")
 	assert.Zero(t, doc.Score.Errors)
 	assert.Equal(t, 1.0, doc.Score.CitationValidity, "the baseline cites only what the tool returned")
+
+	// The committed labels and priors must be what these recordings give.
+	// gym/priors-learned.json is fitted on tuning and held-out only, so
+	// held-out-2 can test it (incident-cli's ADR 0008).
+	assertSameJSON(t, "../../gym/labels.json", labels)
+	priors := filepath.Join(t.TempDir(), "priors.json")
+	fit, err := exec.Command(incident, "priors", "fit", "--labels", labels,
+		"--groups", "tuning,held-out", "--strength", "10", "--out", priors).CombinedOutput()
+	require.NoError(t, err, string(fit))
+	assert.Contains(t, string(fit), "Fitted 15 runs (groups tuning, held-out)")
+	assertSameJSON(t, "../../gym/priors-learned.json", priors)
+}
+
+func assertSameJSON(t *testing.T, committed, fresh string) {
+	t.Helper()
+	read := func(p string) any {
+		b, err := os.ReadFile(p)
+		require.NoError(t, err)
+		var v any
+		require.NoError(t, json.Unmarshal(b, &v))
+		return v
+	}
+	assert.Equal(t, read(committed), read(fresh), "%s is out of date", committed)
 }
 
 // gymRanks is the rank of the planted cause in the baseline's answer for

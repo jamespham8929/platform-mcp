@@ -82,6 +82,7 @@ type serveFlags struct {
 	prometheusURL    string
 	anomalyQueries   string
 	githubRepos      multi
+	priors           string
 	now              string
 }
 
@@ -95,6 +96,7 @@ func (f *serveFlags) register(fs *flag.FlagSet) {
 	fs.StringVar(&f.prometheusURL, "prometheus-url", "", "Prometheus for slo_state, and for metric anomalies with --anomaly-queries")
 	fs.StringVar(&f.anomalyQueries, "anomaly-queries", "", "incident-cli anomaly query file (needs --prometheus-url)")
 	fs.Var(&f.githubRepos, "github-repo", "owner/repo[=service] to read deploys from (repeatable)")
+	fs.StringVar(&f.priors, "priors", "", "type priors file from incident priors fit, for investigate")
 	fs.StringVar(&f.now, "now", "", "fix the server clock to an RFC 3339 time, for replaying an incident")
 }
 
@@ -121,6 +123,7 @@ func (f *serveFlags) config(logger *slog.Logger) (tools.Config, error) {
 		ChaosFromCluster: f.chaosFromCluster,
 		KubeContext:      f.kubeContext,
 		GitHubRepos:      f.githubRepos,
+		Priors:           f.priors,
 	}
 	if f.anomalyQueries != "" {
 		sources.PrometheusURL, sources.AnomalyQueries = f.prometheusURL, f.anomalyQueries
@@ -243,12 +246,15 @@ func newInvestigator(kind string, cfg agent.Config) (agent.Investigator, string,
 }
 
 func writeResults(path string, score eval.Score, seed int64, graded []eval.Graded) error {
-	doc := struct {
+	return writeJSON(path, struct {
 		Score  eval.Score    `json:"score"`
 		Seed   int64         `json:"seed,omitempty"`
 		Graded []eval.Graded `json:"graded"`
-	}{score, seed, graded}
-	b, err := json.MarshalIndent(doc, "", "  ")
+	}{score, seed, graded})
+}
+
+func writeJSON(path string, v any) error {
+	b, err := json.MarshalIndent(v, "", "  ")
 	if err != nil {
 		return err
 	}

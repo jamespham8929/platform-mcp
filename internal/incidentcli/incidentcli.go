@@ -79,6 +79,9 @@ type Sources struct {
 	PrometheusURL    string
 	AnomalyQueries   string
 	GitHubRepos      []string
+	// Priors is a type priors file from incident priors fit. Empty keeps
+	// incident-cli's built-in priors.
+	Priors string
 }
 
 // Empty reports whether no source is configured, which incident-cli rejects.
@@ -109,6 +112,9 @@ func (s Sources) args() []string {
 	}
 	for _, r := range s.GitHubRepos {
 		args = append(args, "--github-repo="+r)
+	}
+	if s.Priors != "" {
+		args = append(args, "--priors="+s.Priors)
 	}
 	return args
 }

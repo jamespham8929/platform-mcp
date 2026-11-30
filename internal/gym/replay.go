@@ -37,7 +37,10 @@ type Replayer struct {
 	// Graph is the shop's dependency graph. Empty leaves it out.
 	Graph string
 	// AnomalyQueries is the incident-cli anomaly query file for the shop.
-	AnomalyQueries       string
+	AnomalyQueries string
+	// Priors is a type priors file for incident-cli. Empty keeps its
+	// built-in priors.
+	Priors               string
 	DefaultWindowMinutes int
 	// ShowChaos gives the investigator the chaos runs. They are the answer
 	// key, so this is only for checking the pipe, never for a score.
@@ -94,6 +97,7 @@ func (r *Replayer) one(ctx context.Context, rec Loaded, inv agent.Investigator) 
 		Graph:          r.Graph,
 		PrometheusURL:  promURL,
 		AnomalyQueries: r.AnomalyQueries,
+		Priors:         r.Priors,
 	}
 	cfg := tools.Config{
 		Now:                  func() time.Time { return rec.DetectedAt },

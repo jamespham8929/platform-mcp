@@ -1,0 +1,55 @@
+{
+  "schema": "incident-cli/priors/v1",
+  "priors": {
+    "config_change": 0.8636,
+    "deploy": 0.5455,
+    "feature_flag": 0.5,
+    "metric_anomaly": 0.2944
+  },
+  "fit": {
+    "strength": 10,
+    "runs": 15,
+    "groups": [
+      "tuning",
+      "held-out"
+    ],
+    "sources": [
+      {
+        "source": "config_change",
+        "base": 0.85,
+        "events": 1,
+        "causes": 1,
+        "learned": 0.8636,
+        "low": 0.6694,
+        "high": 0.9821
+      },
+      {
+        "source": "deploy",
+        "base": 0.9,
+        "events": 12,
+        "causes": 3,
+        "learned": 0.5455,
+        "low": 0.3719,
+        "high": 0.7142
+      },
+      {
+        "source": "feature_flag",
+        "base": 0.8,
+        "events": 6,
+        "causes": 0,
+        "learned": 0.5,
+        "low": 0.3,
+        "high": 0.7
+      },
+      {
+        "source": "metric_anomaly",
+        "base": 0.55,
+        "events": 114,
+        "causes": 31,
+        "learned": 0.2944,
+        "low": 0.2292,
+        "high": 0.3633
+      }
+    ]
+  }
+}

@@ -1,0 +1,1433 @@
+{
+  "schema": "incident-cli/labeled-runs/v1",
+  "runs": [
+    {
+      "id": "checkout-bad-deploy",
+      "group": "tuning",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1795615521",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795615521",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795615521",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795615521",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "deploy-checkout-7e4a74",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "flag-inventory-fdaaf8",
+          "source": "feature_flag",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795643930",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795643930",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643930",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643930",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643930",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643930",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643930",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795643930",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-recommendations-14a595",
+          "source": "deploy",
+          "service": "recommendations",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency-200ms-inventory-deploy",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1796014636",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014636",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014636",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014636",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014636",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014636",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014636",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014636",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-inventory-59b0f5",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency-checkout-flag",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1796014517",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014517",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014517",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014517",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014517",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014517",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014517",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014517",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "flag-checkout-4f39d0",
+          "source": "feature_flag",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency-inventory-deploy",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795644039",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795644039",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795644039",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795644039",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795644039",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795644039",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795644039",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795644039",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-inventory-2b7f87",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency-inventory-deploy-after",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1796014458",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014458",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014458",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014458",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014458",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014458",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014458",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014458",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-inventory-a9fcda",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-latency-jitter",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1796014579",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014579",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014579",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014579",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014579",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014579",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014579",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014579",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-recommendations-fdc529",
+          "source": "deploy",
+          "service": "recommendations",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-pod-kill",
+      "group": "tuning",
+      "events": [
+        {
+          "id": "anomaly:available_replicas:checkout:1795615551",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795615551",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795615551",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795615551",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795615551",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795615551",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795615551",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795615551",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795615551",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "flag-frontend-e4adea",
+          "source": "feature_flag",
+          "service": "frontend",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-pod-kill-inventory-deploy-after",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:frontend:1795643860",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795643860",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643920",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643860",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643860",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643860",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795643860",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643860",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "deploy-inventory-ac01c3",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-pod-kill-inventory-flag",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:available_replicas:checkout:1796014550",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796014550",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014550",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014550",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014550",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014550",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014550",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796014550",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014550",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "flag-inventory-9016b3",
+          "source": "feature_flag",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "checkout-timeout-config",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1795650799",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795650799",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795650799",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795650799",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1795650799",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "config-checkout-36ae09",
+          "source": "config_change",
+          "service": "checkout",
+          "cause": true
+        },
+        {
+          "id": "flag-inventory-2d74e6",
+          "source": "feature_flag",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "frontend-bad-deploy",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:frontend:1795644047",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795644047",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795644107",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-frontend-604abc",
+          "source": "deploy",
+          "service": "frontend",
+          "cause": true
+        },
+        {
+          "id": "deploy-inventory-f9000b",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "frontend-latency",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:frontend:1795643988",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643988",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643988",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643988",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643988",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643988",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "deploy-checkout-82c407",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-bad-deploy",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1795644013",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795644013",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:inventory:1795644013",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795644013",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1795644013",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": false
+        },
+        {
+          "id": "deploy-inventory-3fbfe0",
+          "source": "deploy",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "flag-frontend-02d5b8",
+          "source": "feature_flag",
+          "service": "frontend",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency",
+      "group": "tuning",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795608859",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795608859",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795608859",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795608859",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795608859",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795608859",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795608859",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795608859",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-recommendations-6d8e2a",
+          "source": "deploy",
+          "service": "recommendations",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency-600ms-checkout-flag",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:available_replicas:inventory:1796014581",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:error_ratio:checkout:1796014581",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796014581",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:checkout:1796014521",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014521",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014521",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014521",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014521",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796014581",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1796014581",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014521",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014521",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "flag-checkout-bda384",
+          "source": "feature_flag",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency-deploy-after",
+      "group": "tuning",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795608678",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795608678",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795608678",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795608678",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795608678",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795608678",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795608678",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795608678",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-checkout-bcd511",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency-frontend-deploy-after",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795643824",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795643824",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643824",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643824",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643824",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643824",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643824",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795643824",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-frontend-4c7515",
+          "source": "deploy",
+          "service": "frontend",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency-inventory-flag",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1795643875",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795643875",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643875",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643875",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643875",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643875",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643875",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795643875",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "flag-inventory-4b67a5",
+          "source": "feature_flag",
+          "service": "inventory",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-latency-jitter-checkout-deploy",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:mean_latency:checkout:1796014637",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014637",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014577",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014637",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014637",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014637",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014637",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014637",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-checkout-043a6c",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-pod-kill-checkout-deploy",
+      "group": "held-out-2",
+      "events": [
+        {
+          "id": "anomaly:error_ratio:checkout:1796014638",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1796014638",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:checkout:1796014638",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1796014638",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:recommendations:1796013558",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1796014578",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1796014638",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1796014638",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1796014638",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1796014638",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1796014638",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1796014638",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1796014638",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-checkout-d57677",
+          "source": "deploy",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-pod-kill-checkout-flag",
+      "group": "held-out",
+      "events": [
+        {
+          "id": "anomaly:available_replicas:inventory:1795644165",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:error_ratio:checkout:1795643925",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795643925",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:checkout:1795643925",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795643925",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795643925",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795643925",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795643925",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795643925",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795643925",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1795643925",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795643925",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795643925",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "flag-checkout-7074e2",
+          "source": "feature_flag",
+          "service": "checkout",
+          "cause": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-pod-kill-frontend-deploy",
+      "group": "tuning",
+      "events": [
+        {
+          "id": "anomaly:available_replicas:inventory:1795615652",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:error_ratio:checkout:1795615652",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:error_ratio:frontend:1795615652",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:checkout:1795615652",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:mean_latency:frontend:1795615652",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:checkout:1795615652",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:frontend:1795615652",
+          "source": "metric_anomaly",
+          "service": "frontend",
+          "cause": false
+        },
+        {
+          "id": "anomaly:request_throughput:inventory:1795615652",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:request_throughput:recommendations:1795615652",
+          "source": "metric_anomaly",
+          "service": "recommendations",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:checkout:1795615652",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_error_ratio:inventory:1795615652",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:checkout:1795615652",
+          "source": "metric_anomaly",
+          "service": "checkout",
+          "cause": false
+        },
+        {
+          "id": "anomaly:upstream_mean_latency:inventory:1795615652",
+          "source": "metric_anomaly",
+          "service": "inventory",
+          "cause": true
+        },
+        {
+          "id": "deploy-frontend-02377d",
+          "source": "deploy",
+          "service": "frontend",
+          "cause": false
+        }
+      ]
+    }
+  ]
+}

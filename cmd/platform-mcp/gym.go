@@ -89,6 +89,8 @@ func gymReplay(ctx context.Context, args []string, stdout, stderr io.Writer) err
 	showChaos := fs.Bool("show-chaos", false, "give the investigator the chaos runs, which are the answer key; for checking the pipe only")
 	window := fs.Int("window", gym.DefaultWindowMinutes, "default investigate window in minutes")
 	out := fs.String("out", "", "write every graded result, with transcripts, to this JSON file")
+	priors := fs.String("priors", "", "type priors file for incident-cli, from incident priors fit")
+	labels := fs.String("labels", "", "write each candidate and whether it was the cause, for incident priors fit (baseline only)")
 	model := fs.String("model", defaults.Model, "Claude model for --investigator claude")
 	effort := fs.String("effort", defaults.Effort, "effort: low, medium, high, xhigh or max")
 	maxTurns := fs.Int("max-turns", defaults.MaxTurns, "request limit per investigation")
@@ -96,6 +98,10 @@ func gymReplay(ctx context.Context, args []string, stdout, stderr io.Writer) err
 	maxTotal := fs.Float64("max-total-cost-usd", 5, "estimated cost limit for the whole run")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	if *labels != "" && *investigator != "baseline" {
+		// Labels need every candidate. Only the baseline sees them all.
+		return errors.New("--labels needs --investigator baseline")
 	}
 	recs, err := gym.LoadRecordings(*recordings)
 	if err != nil {
@@ -111,6 +117,7 @@ func gymReplay(ctx context.Context, args []string, stdout, stderr io.Writer) err
 	r := &gym.Replayer{
 		IncidentCLI: *incidentCLI, Prometheus: *prometheus, Promtool: *promtool,
 		AnomalyQueries:       filepath.Join(*gymDir, "anomaly-queries.json"),
+		Priors:               *priors,
 		DefaultWindowMinutes: *window,
 		ShowChaos:            *showChaos,
 		MaxTotalCostUSD:      *maxTotal,
@@ -129,6 +136,9 @@ func gymReplay(ctx context.Context, args []string, stdout, stderr io.Writer) err
 	if *showChaos {
 		name += " (chaos visible)"
 	}
+	if *priors != "" {
+		name += " (priors " + filepath.Base(*priors) + ")"
+	}
 	graded, runErr := r.Run(ctx, recs, inv)
 	score := eval.Summarize(name, modelID, graded)
 	gym.PrintScore(stdout, score)
@@ -144,6 +154,11 @@ func gymReplay(ctx context.Context, args []string, stdout, stderr io.Writer) err
 	gym.PrintScenarios(stdout, recs, graded)
 	if *out != "" {
 		if err := writeResults(*out, score, 0, graded); err != nil {
+			return err
+		}
+	}
+	if *labels != "" {
+		if err := writeJSON(*labels, gym.Labels(recs, graded)); err != nil {
 			return err
 		}
 	}

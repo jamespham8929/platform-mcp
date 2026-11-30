@@ -20,6 +20,7 @@ func TestArgs(t *testing.T) {
 		ChaosFromCluster: true, KubeContext: "kind",
 		PrometheusURL: "http://prom:9090", AnomalyQueries: "q.json",
 		GitHubRepos: []string{"org/checkout=checkout"},
+		Priors:      "p.json",
 	}}
 	args, err := r.Args(Request{Service: "checkout", At: at, Window: 90 * time.Minute, Top: 0})
 	require.NoError(t, err)
@@ -30,6 +31,7 @@ func TestArgs(t *testing.T) {
 		"--chaos-from-cluster", "--kube-context=kind",
 		"--prometheus-url=http://prom:9090", "--anomaly-queries=q.json",
 		"--github-repo=org/checkout=checkout",
+		"--priors=p.json",
 	}, args)
 }
 
