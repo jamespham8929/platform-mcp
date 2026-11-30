@@ -122,4 +122,13 @@ var gymRanks = map[string]int{
 	"inventory-latency-frontend-deploy-after":  1,
 	"inventory-latency-inventory-flag":         3,
 	"inventory-pod-kill-checkout-flag":         1,
+	// Held-out-2, which judges the hop check (ADR 0005).
+	"checkout-latency-200ms-inventory-deploy":  1,
+	"checkout-latency-checkout-flag":           2,
+	"checkout-latency-inventory-deploy-after":  1,
+	"checkout-latency-jitter":                  1,
+	"checkout-pod-kill-inventory-flag":         1,
+	"inventory-latency-600ms-checkout-flag":    1,
+	"inventory-latency-jitter-checkout-deploy": 1,
+	"inventory-pod-kill-checkout-deploy":       1,
 }

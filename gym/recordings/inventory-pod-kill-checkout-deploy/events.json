@@ -1,0 +1,13 @@
+[
+  {
+    "id": "deploy-checkout-d57677",
+    "source": "deploy",
+    "service": "checkout",
+    "title": "checkout v3.4.2: log payment ids",
+    "timestamp": "2026-11-30T04:53:47Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "d57677"
+    }
+  }
+]

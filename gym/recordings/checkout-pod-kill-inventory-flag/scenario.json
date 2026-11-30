@@ -1,0 +1,69 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-pod-kill-inventory-flag",
+    "description": "Every checkout pod is killed once a minute. An inventory flag was turned on a minute before.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "pod-failure",
+      "service": "checkout",
+      "schedule": "* * * * *",
+      "spec": {
+        "podFailure": {
+          "gracePeriodSeconds": 0,
+          "percentage": 100
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "inventory-flag",
+        "at_seconds": -60,
+        "kind": "feature_flag",
+        "service": "inventory",
+        "title": "inventory: flag reserve-early turned on",
+        "flag": "reserve-early"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "checkout"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-checkout-pod-kill-inventory-flag",
+  "shop_started": "2026-11-30T03:18:40Z",
+  "fault_at": "2026-11-30T04:55:15Z",
+  "detected_at": "2026-11-30T05:01:50Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T03:18:40Z",
+  "series_to": "2026-11-29T21:02:50-08:00",
+  "series": 630,
+  "samples": 71304,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ],
+    "distractors": [
+      "event:flag-inventory-9016b3"
+    ],
+    "chaos_runs": [
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T045515Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T045615Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T045715Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T045815Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T045915Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T050015Z",
+      "gym-checkout-pod-kill-inventory-flag/fault/20261130T050115Z"
+    ]
+  }
+}

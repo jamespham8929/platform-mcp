@@ -1,0 +1,62 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-latency-inventory-deploy-after",
+    "description": "checkout gets 400ms of network latency. inventory deploys a minute after the latency starts, on the service that looks slow from checkout.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "network-latency",
+      "service": "checkout",
+      "spec": {
+        "networkLatency": {
+          "durationSeconds": 480,
+          "jitterMs": 20,
+          "latencyMs": 400
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "inventory-deploy",
+        "at_seconds": 60,
+        "kind": "deploy",
+        "service": "inventory",
+        "title": "inventory v1.9.4: faster restocks"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "checkout"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-checkout-latency-inventory-deploy-after",
+  "shop_started": "2026-11-30T03:18:38Z",
+  "fault_at": "2026-11-30T04:53:43Z",
+  "detected_at": "2026-11-30T04:57:18Z",
+  "alert": "GymPageLatency",
+  "series_from": "2026-11-30T03:18:38Z",
+  "series_to": "2026-11-29T20:58:18-08:00",
+  "series": 214,
+  "samples": 68796,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ],
+    "distractors": [
+      "event:deploy-inventory-a9fcda"
+    ],
+    "chaos_runs": [
+      "gym-checkout-latency-inventory-deploy-after/fault/20261130T045343Z"
+    ]
+  }
+}

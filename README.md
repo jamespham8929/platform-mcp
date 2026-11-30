@@ -207,17 +207,17 @@ neither does a distraction.
 
 Scorecard from replaying the committed recordings, with incident-cli from
 main. The tuning set shaped incident-cli's cascade pass. The first held-out
-set judged that pass, and then it shaped the hop check below. So neither set
-can judge the rules as they are now. A second held-out set is next.
+set judged that pass, and then it shaped the hop check below. The second
+held-out set judges the rules as they are now.
 
-| setup | tuning top-1 | held-out top-1 | held-out top-3 | held-out MRR | top answer was a distraction | citations ok |
-|-------|--------------|----------------|----------------|--------------|------------------------------|--------------|
-| baseline | 1.000 | 0.700 | 0.900 | 0.783 | 0.300 | 1.000 |
-| baseline, no graph | 0.000 | 0.100 | 0.400 | 0.217 | 0.100 | 1.000 |
-| baseline, graph missing one edge | 0.400 | 0.500 | 0.900 | 0.667 | 0.200 | 1.000 |
-| claude-opus-5-5 | not run yet | | | | | |
+| setup | tuning top-1 | held-out top-1 | held-out-2 top-1 | held-out-2 top-3 | held-out-2 MRR | top answer was a distraction | citations ok |
+|-------|--------------|----------------|------------------|------------------|----------------|------------------------------|--------------|
+| baseline | 1.000 | 0.700 | 0.875 | 1.000 | 0.938 | 0.125 | 1.000 |
+| baseline, no graph | 0.000 | 0.100 | 0.000 | 0.375 | 0.125 | 0.000 | 1.000 |
+| baseline, graph missing one edge | 0.400 | 0.500 | 0.500 | 1.000 | 0.729 | 0.500 | 1.000 |
+| claude-opus-5-5 | not run yet | | | | | | |
 
-The distraction column counts held-out scenarios only. The missing-edge
+The distraction column counts held-out-2 scenarios only. The missing-edge
 graph leaves out checkout to inventory, to see what a wrong graph costs.
 
 ### What the gym found
@@ -294,6 +294,28 @@ the tuning set stays at 5 of 5. Both checkout-latency scenarios now pass.
 frontend-latency and checkout-timeout-config still miss. In both, only one
 hop breaks, and these metrics cannot say which end of it is at fault.
 
+### The second held-out test
+
+The first held-out set shaped the hop check, so eight new scenarios judge it.
+They were written and pushed with a prediction for each before any of them
+was recorded (commit 3ffb7e1). incident-cli did not change while they were
+scored. The baseline named the cause first in 7 of 8, and every prediction
+held. [ADR 0005](docs/adr/0005-second-held-out-set.md) has every scenario.
+
+- The hop check had room to spare. With the fault on checkout, checkout's
+  handlers saw about half of the delay frontend saw. With the fault on
+  inventory, they saw all of it. The check's line is at three quarters. A
+  weaker delay and jitter on either service did not move that.
+- The one miss is a harmless checkout flag one minute before a delay on
+  checkout. The rule that ranks a change above the anomaly it explains put
+  the flag first, and the cause second. The prediction said so.
+- 600ms on inventory also broke its health probes, which time out after 1s.
+  kubelet restarted the containers, and every order failed. The walk still went to
+  inventory, but the scenario tested the error path more than the hop check.
+
+All 23 recordings have now shaped or judged the rules. The next change to
+incident-cli needs a third held-out set.
+
 The test for the committed recordings pins every scenario's rank. A change
 to incident-cli that moves one fails CI until the scorecard moves with it.
 
@@ -343,8 +365,11 @@ The fixtures come from the other repos' code, not from copies of it.
 ## Limitations
 
 - The synthetic scenarios only exercise `investigate`.
-- The gym has five incidents. That is enough to read one by one, not enough
-  for a rate. Phase 3 grows it to 15.
+- The gym has 23 incidents with one recording each. That is enough to read
+  one by one, but thin for a rate. The nightly runs show how much a rank
+  moves between recordings.
+- The shop has one caller for each service. So when only one hop breaks, the
+  gym cannot say which end of it is at fault.
 - In the gym, the evidence for a chaos fault is a metric anomaly. The
   investigator gets no Kubernetes events or logs yet, and `slo_state` is not
   used, because k8s-slo-tracker's daemon is not in the gym yet.

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "deploy-checkout-043a6c",
+    "source": "deploy",
+    "service": "checkout",
+    "title": "checkout v3.4.1: new tax table",
+    "timestamp": "2026-11-30T04:53:46Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "043a6c"
+    }
+  }
+]

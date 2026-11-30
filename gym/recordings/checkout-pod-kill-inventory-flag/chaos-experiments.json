@@ -1,0 +1,173 @@
+{
+  "apiVersion": "v1",
+  "items": [
+    {
+      "apiVersion": "chaos.jamespham.io/v1alpha1",
+      "kind": "ChaosExperiment",
+      "metadata": {
+        "annotations": {
+          "kopf.zalando.org/last-handled-configuration": "{\"spec\":{\"podFailure\":{\"gracePeriodSeconds\":0,\"percentage\":100},\"schedule\":\"* * * * *\",\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"checkout\"}},\"service\":\"checkout\",\"startingDeadlineSeconds\":300,\"suspend\":false,\"type\":\"pod-failure\"}}\n",
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"chaos.jamespham.io/v1alpha1\",\"kind\":\"ChaosExperiment\",\"metadata\":{\"annotations\":{},\"name\":\"fault\",\"namespace\":\"gym-checkout-pod-kill-inventory-flag\"},\"spec\":{\"podFailure\":{\"gracePeriodSeconds\":0,\"percentage\":100},\"schedule\":\"* * * * *\",\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"checkout\"}},\"service\":\"checkout\",\"type\":\"pod-failure\"}}\n"
+        },
+        "creationTimestamp": "2026-11-30T04:54:45Z",
+        "finalizers": [
+          "kopf.zalando.org/KopfFinalizerMarker"
+        ],
+        "generation": 1,
+        "name": "fault",
+        "namespace": "gym-checkout-pod-kill-inventory-flag",
+        "resourceVersion": "15321",
+        "uid": "06c5a76e-1eb0-4c5a-8fcc-baee9dfca237"
+      },
+      "spec": {
+        "podFailure": {
+          "gracePeriodSeconds": 0,
+          "percentage": 100
+        },
+        "schedule": "* * * * *",
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "checkout"
+          }
+        },
+        "service": "checkout",
+        "startingDeadlineSeconds": 300,
+        "suspend": false,
+        "type": "pod-failure"
+      },
+      "status": {
+        "handle_experiment": {
+          "nextRunTime": "2026-11-30T04:55:00Z",
+          "schedule": "* * * * *",
+          "status": "scheduled"
+        },
+        "runs": [
+          {
+            "finishedAt": "2026-11-30T04:55:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T045515Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T04:55:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T04:56:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T045615Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T04:56:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T04:57:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T045715Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T04:57:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T04:58:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T045815Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T04:58:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T04:59:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T045915Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T04:59:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T05:00:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T050015Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T05:00:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T05:01:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T050115Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T05:01:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          },
+          {
+            "finishedAt": "2026-11-30T05:02:15Z",
+            "id": "gym-checkout-pod-kill-inventory-flag/fault/20261130T050215Z",
+            "injected": true,
+            "outcome": "completed",
+            "podsAffected": 2,
+            "selector": {
+              "app.kubernetes.io/name": "checkout"
+            },
+            "service": "checkout",
+            "startedAt": "2026-11-30T05:02:15Z",
+            "trigger": "schedule",
+            "type": "pod-failure"
+          }
+        ],
+        "schedule": {
+          "handledThrough": "2026-11-30T05:02:00Z",
+          "lastResult": "completed",
+          "lastRunTime": "2026-11-30T05:02:15.396070Z",
+          "lastScheduleTime": "2026-11-30T05:02:00Z",
+          "nextRunTime": "2026-11-30T05:03:00Z"
+        }
+      }
+    }
+  ],
+  "kind": "List",
+  "metadata": {
+    "resourceVersion": ""
+  }
+}
+

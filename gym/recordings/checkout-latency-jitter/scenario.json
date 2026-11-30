@@ -1,0 +1,62 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-latency-jitter",
+    "description": "checkout gets 300ms of network latency with 150ms of jitter, so each hop's delay moves around. An unrelated service deployed two minutes before.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "network-latency",
+      "service": "checkout",
+      "spec": {
+        "networkLatency": {
+          "durationSeconds": 480,
+          "jitterMs": 150,
+          "latencyMs": 300
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "recs-deploy",
+        "at_seconds": -120,
+        "kind": "deploy",
+        "service": "recommendations",
+        "title": "recommendations v2.6.0: boost new items"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "checkout"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-checkout-latency-jitter",
+  "shop_started": "2026-11-30T03:18:39Z",
+  "fault_at": "2026-11-30T04:55:44Z",
+  "detected_at": "2026-11-30T04:59:19Z",
+  "alert": "GymPageLatency",
+  "series_from": "2026-11-30T03:18:39Z",
+  "series_to": "2026-11-29T21:00:19-08:00",
+  "series": 206,
+  "samples": 70070,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ],
+    "distractors": [
+      "event:deploy-recommendations-fdc529"
+    ],
+    "chaos_runs": [
+      "gym-checkout-latency-jitter/fault/20261130T045544Z"
+    ]
+  }
+}

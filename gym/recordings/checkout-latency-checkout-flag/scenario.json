@@ -1,0 +1,63 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-latency-checkout-flag",
+    "description": "checkout gets 400ms of network latency. A harmless checkout flag was turned on a minute before.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "network-latency",
+      "service": "checkout",
+      "spec": {
+        "networkLatency": {
+          "durationSeconds": 480,
+          "jitterMs": 20,
+          "latencyMs": 400
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "checkout-flag",
+        "at_seconds": -60,
+        "kind": "feature_flag",
+        "service": "checkout",
+        "title": "checkout: flag gift-wrap turned on",
+        "flag": "gift-wrap"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "checkout"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-checkout-latency-checkout-flag",
+  "shop_started": "2026-11-30T03:18:37Z",
+  "fault_at": "2026-11-30T04:54:42Z",
+  "detected_at": "2026-11-30T04:58:17Z",
+  "alert": "GymPageLatency",
+  "series_from": "2026-11-30T03:18:37Z",
+  "series_to": "2026-11-29T20:59:17-08:00",
+  "series": 178,
+  "samples": 69378,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ],
+    "distractors": [
+      "event:flag-checkout-4f39d0"
+    ],
+    "chaos_runs": [
+      "gym-checkout-latency-checkout-flag/fault/20261130T045442Z"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "inventory-pod-kill-checkout-deploy",
+    "description": "Every inventory pod is killed once a minute. checkout deployed two minutes before. checkout passes inventory's errors on, so it must not look like it adds them.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "pod-failure",
+      "service": "inventory",
+      "schedule": "* * * * *",
+      "spec": {
+        "podFailure": {
+          "gracePeriodSeconds": 0,
+          "percentage": 100
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "checkout-deploy",
+        "at_seconds": -120,
+        "kind": "deploy",
+        "service": "checkout",
+        "title": "checkout v3.4.2: log payment ids"
+      }
+    ],
+    "truth": {
+      "service": "inventory",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "inventory"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-inventory-pod-kill-checkout-deploy",
+  "shop_started": "2026-11-30T03:18:43Z",
+  "fault_at": "2026-11-30T04:56:18Z",
+  "detected_at": "2026-11-30T05:02:18Z",
+  "alert": "GymPageErrors",
+  "series_from": "2026-11-30T03:18:43Z",
+  "series_to": "2026-11-29T21:03:18-08:00",
+  "series": 440,
+  "samples": 72019,
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "inventory"
+      }
+    ],
+    "distractors": [
+      "event:deploy-checkout-d57677"
+    ],
+    "chaos_runs": [
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T045618Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T045718Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T045818Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T045918Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T050018Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T050118Z",
+      "gym-inventory-pod-kill-checkout-deploy/fault/20261130T050218Z"
+    ]
+  }
+}

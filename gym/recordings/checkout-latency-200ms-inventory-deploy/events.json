@@ -1,0 +1,13 @@
+[
+  {
+    "id": "deploy-inventory-59b0f5",
+    "source": "deploy",
+    "service": "inventory",
+    "title": "inventory v1.9.3: cache stock levels",
+    "timestamp": "2026-11-30T04:53:40Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "59b0f5"
+    }
+  }
+]

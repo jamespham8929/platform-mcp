@@ -1,0 +1,62 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "checkout-latency-200ms-inventory-deploy",
+    "description": "checkout gets 200ms of network latency, half the delay of the earlier scenarios. tc on checkout also delays its calls to inventory, so inventory looks slow from checkout. inventory deployed three minutes before.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "network-latency",
+      "service": "checkout",
+      "spec": {
+        "networkLatency": {
+          "durationSeconds": 480,
+          "jitterMs": 10,
+          "latencyMs": 200
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "inventory-deploy",
+        "at_seconds": -180,
+        "kind": "deploy",
+        "service": "inventory",
+        "title": "inventory v1.9.3: cache stock levels"
+      }
+    ],
+    "truth": {
+      "service": "checkout",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "checkout"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-checkout-latency-200ms-inventory-deploy",
+  "shop_started": "2026-11-30T03:18:36Z",
+  "fault_at": "2026-11-30T04:56:41Z",
+  "detected_at": "2026-11-30T05:00:16Z",
+  "alert": "GymPageLatency",
+  "series_from": "2026-11-30T03:18:36Z",
+  "series_to": "2026-11-29T21:01:16-08:00",
+  "series": 212,
+  "samples": 70960,
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "checkout"
+      }
+    ],
+    "distractors": [
+      "event:deploy-inventory-59b0f5"
+    ],
+    "chaos_runs": [
+      "gym-checkout-latency-200ms-inventory-deploy/fault/20261130T045641Z"
+    ]
+  }
+}

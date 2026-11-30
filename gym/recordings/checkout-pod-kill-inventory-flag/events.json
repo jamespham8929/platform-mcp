@@ -1,0 +1,13 @@
+[
+  {
+    "id": "flag-inventory-9016b3",
+    "source": "feature_flag",
+    "service": "inventory",
+    "title": "inventory: flag reserve-early turned on",
+    "timestamp": "2026-11-30T04:53:44Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "flag": "reserve-early"
+    }
+  }
+]

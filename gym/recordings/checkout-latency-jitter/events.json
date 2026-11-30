@@ -1,0 +1,13 @@
+[
+  {
+    "id": "deploy-recommendations-fdc529",
+    "source": "deploy",
+    "service": "recommendations",
+    "title": "recommendations v2.6.0: boost new items",
+    "timestamp": "2026-11-30T04:53:43Z",
+    "magnitude": 0.6,
+    "metadata": {
+      "release": "fdc529"
+    }
+  }
+]

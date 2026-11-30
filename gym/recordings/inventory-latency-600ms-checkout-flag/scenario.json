@@ -1,0 +1,63 @@
+{
+  "format": "platform-mcp/gym-recording/v1",
+  "definition": {
+    "name": "inventory-latency-600ms-checkout-flag",
+    "description": "inventory gets 600ms of network latency. A checkout flag was turned on a minute before.",
+    "paged_service": "frontend",
+    "fault": {
+      "type": "network-latency",
+      "service": "inventory",
+      "spec": {
+        "networkLatency": {
+          "durationSeconds": 480,
+          "jitterMs": 20,
+          "latencyMs": 600
+        }
+      }
+    },
+    "changes": [
+      {
+        "name": "checkout-flag",
+        "at_seconds": -60,
+        "kind": "feature_flag",
+        "service": "checkout",
+        "title": "checkout: flag address-check turned on",
+        "flag": "address-check"
+      }
+    ],
+    "truth": {
+      "service": "inventory",
+      "accept": [
+        {
+          "source": "metric_anomaly",
+          "service": "inventory"
+        }
+      ]
+    },
+    "group": "held-out-2"
+  },
+  "namespace": "gym-inventory-latency-600ms-checkout-flag",
+  "shop_started": "2026-11-30T03:18:41Z",
+  "fault_at": "2026-11-30T04:54:46Z",
+  "detected_at": "2026-11-30T04:58:21Z",
+  "alert": "GymPageLatency",
+  "series_from": "2026-11-30T03:18:41Z",
+  "series_to": "2026-11-29T20:59:21-08:00",
+  "series": 188,
+  "samples": 69138,
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "source": "metric_anomaly",
+        "service": "inventory"
+      }
+    ],
+    "distractors": [
+      "event:flag-checkout-bda384"
+    ],
+    "chaos_runs": [
+      "gym-inventory-latency-600ms-checkout-flag/fault/20261130T045446Z"
+    ]
+  }
+}
