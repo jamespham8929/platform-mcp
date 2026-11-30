@@ -36,7 +36,9 @@ type Definition struct {
 	// incident-cli's rules. A "held-out" group was written and pushed before
 	// anyone saw how an investigator does on it. Later held-out sets are
 	// "held-out-2" and so on, because a fix tuned on one set needs a new set
-	// to judge it.
+	// to judge it. The "priors" group tests the type priors. In each of its
+	// scenarios, two changes hit the same service close together, so the
+	// type of change decides which one ranks first.
 	Group string `json:"group,omitempty"`
 }
 
@@ -97,6 +99,7 @@ const (
 
 	GroupTuning  = "tuning"
 	GroupHeldOut = "held-out"
+	GroupPriors  = "priors"
 
 	FaultNetworkLatency = "network-latency"
 	FaultPodFailure     = "pod-failure"
@@ -168,8 +171,8 @@ func (d Definition) Validate() error {
 	if d.Fault == nil && len(d.Changes) == 0 {
 		bad("a scenario needs a fault or a change")
 	}
-	if d.Group != "" && d.Group != GroupTuning && !groupPattern.MatchString(d.Group) {
-		bad("group %q is not tuning, held-out or held-out-<n>", d.Group)
+	if d.Group != "" && d.Group != GroupTuning && d.Group != GroupPriors && !groupPattern.MatchString(d.Group) {
+		bad("group %q is not tuning, held-out, held-out-<n> or priors", d.Group)
 	}
 	if !shopServices[d.Truth.Service] {
 		bad("truth service %q is not a shop service", d.Truth.Service)

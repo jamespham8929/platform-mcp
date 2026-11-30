@@ -1,0 +1,34 @@
+{
+  "name": "frontend-config-60s-bad-deploy",
+  "description": "No chaos. A harmless config change sets a key on frontend. A minute later, frontend deploys a build that fails 30% of orders.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "harmless-config",
+      "at_seconds": -60,
+      "kind": "config_change",
+      "service": "frontend",
+      "title": "frontend: config banner-text changed",
+      "flag": "banner-text"
+    },
+    {
+      "name": "bad-deploy",
+      "at_seconds": 0,
+      "kind": "deploy",
+      "service": "frontend",
+      "title": "frontend v5.2.0: new order form",
+      "set": {
+        "failureRate": "0.3"
+      }
+    }
+  ],
+  "truth": {
+    "service": "frontend",
+    "accept": [
+      {
+        "change": "bad-deploy"
+      }
+    ]
+  },
+  "group": "priors"
+}

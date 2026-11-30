@@ -1,0 +1,33 @@
+{
+  "name": "checkout-deploy-10s-bad-config",
+  "description": "No chaos. checkout deploys a harmless build. Ten seconds later, a config change on checkout turns on a code path that fails 30% of orders. Only the type of change and ten seconds tell the two apart.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "harmless-deploy",
+      "at_seconds": -10,
+      "kind": "deploy",
+      "service": "checkout",
+      "title": "checkout v3.4.3: update the logging library"
+    },
+    {
+      "name": "bad-config",
+      "at_seconds": 0,
+      "kind": "config_change",
+      "service": "checkout",
+      "title": "checkout: config order-validation set to strict",
+      "set": {
+        "failureRate": "0.3"
+      }
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-config"
+      }
+    ]
+  },
+  "group": "priors"
+}

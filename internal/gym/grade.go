@@ -1,8 +1,10 @@
 package gym
 
 import (
+	"cmp"
 	"fmt"
 	"io"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -120,8 +122,13 @@ func causeKind(d Definition) string {
 	return "change"
 }
 
-// groupOrder is a held-out group's number. "held-out" is the first.
+// groupOrder sorts the groups after tuning. The held-out sets come in the
+// order they were written, and "held-out" is the first. The priors set comes
+// last.
 func groupOrder(g string) int {
+	if g == GroupPriors {
+		return math.MaxInt
+	}
 	n, err := strconv.Atoi(strings.TrimPrefix(g, GroupHeldOut+"-"))
 	if err != nil {
 		return 1
@@ -144,8 +151,8 @@ func PrintScore(w io.Writer, s eval.Score) {
 }
 
 // ScoreByGroup scores each scenario group on its own. Tuning comes first, then
-// the held-out sets in the order they were written. A recording with no group
-// counts as tuning.
+// the held-out sets in the order they were written, then the priors set. A
+// recording with no group counts as tuning.
 func ScoreByGroup(setup, model string, recs []Loaded, graded []eval.Graded) []eval.Score {
 	group := map[string]string{}
 	names := []string{GroupTuning}
@@ -159,7 +166,7 @@ func ScoreByGroup(setup, model string, recs []Loaded, graded []eval.Graded) []ev
 			names = append(names, g)
 		}
 	}
-	slices.SortFunc(names[1:], func(a, b string) int { return groupOrder(a) - groupOrder(b) })
+	slices.SortFunc(names[1:], func(a, b string) int { return cmp.Compare(groupOrder(a), groupOrder(b)) })
 	var out []eval.Score
 	for _, name := range names {
 		var in []eval.Graded

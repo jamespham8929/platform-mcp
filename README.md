@@ -153,9 +153,10 @@ chaos-operator injects the fault. The gym also makes the changes a real
 incident has around it, and Prometheus pages on frontend.
 
 The first five scenarios are the tuning set. They shaped incident-cli's
-cascade rules. The next ten are the first held-out set, and the last eight
-are the second. Each held-out set was written and pushed, with predictions,
-before it was recorded or replayed.
+cascade rules. The next ten are the first held-out set, and the eight after
+them are the second. Each held-out set was written and pushed, with
+predictions, before it was recorded or replayed. The last eight test the type
+priors, and they were pushed with predictions too.
 
 | scenario | group | fault | distraction |
 |----------|-------|-------|-------------|
@@ -182,9 +183,24 @@ before it was recorded or replayed.
 | checkout-pod-kill-inventory-flag | held-out-2 | checkout pods killed every minute | an inventory flag turns on 1 minute before |
 | inventory-pod-kill-checkout-deploy | held-out-2 | inventory pods killed every minute | checkout deploys 2 minutes before |
 | checkout-latency-inventory-deploy-after | held-out-2 | 400ms latency on checkout | inventory deploys 1 minute after the latency starts |
+| checkout-deploy-10s-bad-config | priors | a checkout config change fails 30% of orders | checkout deploys 10 seconds before |
+| checkout-config-10s-bad-deploy | priors | a checkout deploy fails 30% of orders | a checkout config change 10 seconds before |
+| inventory-bad-config-10s-deploy | priors | an inventory config change fails 30% of orders | inventory deploys 10 seconds after |
+| inventory-bad-deploy-10s-config | priors | an inventory deploy fails 30% of orders | an inventory config change 10 seconds after |
+| frontend-deploy-60s-bad-config | priors | a frontend config change fails 30% of orders | frontend deploys 1 minute before |
+| frontend-config-60s-bad-deploy | priors | a frontend deploy fails 30% of orders | a frontend config change 1 minute before |
+| checkout-bad-config-60s-deploy | priors | a checkout config change fails 30% of orders | checkout deploys 1 minute after |
+| checkout-bad-deploy-60s-config | priors | a checkout deploy fails 30% of orders | a checkout config change 1 minute after |
 
 In the bad deploy and config scenarios, the change is the cause. They catch
 an investigator that learned to never blame a change.
+
+In the priors set, two changes hit the same service close together, and only
+one breaks it. Service and size cannot tell them apart, so the type prior
+and the timing decide. The set is balanced. Each type is the cause in four
+scenarios and the distraction in the other four. So no fixed order of types
+can score more than half. What the set measures is how much time a type
+prior can outweigh.
 
 ```bash
 gym/up.sh        # kind, the stack, chaos-operator and one shop per scenario

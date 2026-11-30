@@ -1,0 +1,33 @@
+{
+  "name": "frontend-deploy-60s-bad-config",
+  "description": "No chaos. frontend deploys a harmless build. A minute later, a config change on frontend turns on a code path that fails 30% of orders.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "harmless-deploy",
+      "at_seconds": -60,
+      "kind": "deploy",
+      "service": "frontend",
+      "title": "frontend v5.1.2: new footer links"
+    },
+    {
+      "name": "bad-config",
+      "at_seconds": 0,
+      "kind": "config_change",
+      "service": "frontend",
+      "title": "frontend: config cart-merge turned on",
+      "set": {
+        "failureRate": "0.3"
+      }
+    }
+  ],
+  "truth": {
+    "service": "frontend",
+    "accept": [
+      {
+        "change": "bad-config"
+      }
+    ]
+  },
+  "group": "priors"
+}

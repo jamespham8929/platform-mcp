@@ -5,6 +5,9 @@ name: Gym
 # takes about two and a half hours, so it runs nightly and on demand instead
 # of on every push. CI replays the committed recordings on every push.
 #
+# A shop is nine pods, and one kind node holds 250 (gym/kind.yaml). So two
+# runners each record every other scenario file, with a cluster of their own.
+#
 # A real fault never plays out the same way twice. The nightly scorecards
 # show how much the score moves between recordings of the same scenarios.
 # The new recordings are an artifact. Commit them when the shop, the faults
@@ -27,9 +30,15 @@ env:
 
 jobs:
   record:
-    name: Record on kind
+    name: Record on kind (part ${{ matrix.part }} of 2)
     runs-on: ubuntu-latest
     timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    env:
+      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,10 +81,17 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bin"
           cp "$RUNNER_TEMP/prometheus-${v}.linux-amd64/prometheus" "$RUNNER_TEMP/prometheus-${v}.linux-amd64/promtool" "$RUNNER_TEMP/bin/"
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Pick this part's scenarios
+        run: |
+          mkdir -p "$RUNNER_TEMP/scenarios"
+          # Part 1 takes the 1st, 3rd, 5th file and so on. Part 2 takes the rest.
+          ls platform-mcp/gym/scenarios/*.json | awk -v part="$PART" 'NR % 2 == part % 2' |
+            xargs -I{} cp {} "$RUNNER_TEMP/scenarios/"
+          ls "$RUNNER_TEMP/scenarios"
       - name: Set up the gym
         env:
           REPOS: ${{ github.workspace }}
-        run: platform-mcp/gym/up.sh
+        run: SCENARIOS="$RUNNER_TEMP/scenarios" platform-mcp/gym/up.sh
       - name: Forward Prometheus
         run: |
           (while true; do
@@ -89,6 +105,7 @@ jobs:
           rm -rf "$RUNNER_TEMP/recordings"
           set +e
           "$RUNNER_TEMP/platform-mcp" gym record \
+            --scenarios "$RUNNER_TEMP/scenarios" \
             --out "$RUNNER_TEMP/recordings" \
             --chart ../gitops-platform-demo/charts/sample-service \
             --warmup "${{ inputs.warmup || '95m' }}" 2>&1 | tee "$RUNNER_TEMP/record.log"
@@ -117,7 +134,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: gym-recordings
+          name: gym-recordings-part-${{ matrix.part }}
           path: ${{ runner.temp }}/recordings
           if-no-files-found: ignore
       - name: Dump the cluster on failure

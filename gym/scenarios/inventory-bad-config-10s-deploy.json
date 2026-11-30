@@ -1,0 +1,33 @@
+{
+  "name": "inventory-bad-config-10s-deploy",
+  "description": "No chaos. A config change on inventory turns on a code path that fails 30% of reservations. Ten seconds later, inventory deploys a harmless build. Here the cause is the earlier change.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "bad-config",
+      "at_seconds": 0,
+      "kind": "config_change",
+      "service": "inventory",
+      "title": "inventory: config reservation-mode set to strict",
+      "set": {
+        "failureRate": "0.3"
+      }
+    },
+    {
+      "name": "harmless-deploy",
+      "at_seconds": 10,
+      "kind": "deploy",
+      "service": "inventory",
+      "title": "inventory v2.8.1: update the metrics library"
+    }
+  ],
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "change": "bad-config"
+      }
+    ]
+  },
+  "group": "priors"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "inventory-bad-deploy-10s-config",
+  "description": "No chaos. inventory deploys a build that fails 30% of reservations. Ten seconds later, a harmless config change sets a key on inventory. Here the cause is the earlier change.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "bad-deploy",
+      "at_seconds": 0,
+      "kind": "deploy",
+      "service": "inventory",
+      "title": "inventory v2.9.0: add a stock cache",
+      "set": {
+        "failureRate": "0.3"
+      }
+    },
+    {
+      "name": "harmless-config",
+      "at_seconds": 10,
+      "kind": "config_change",
+      "service": "inventory",
+      "title": "inventory: config audit-log turned on",
+      "flag": "audit-log"
+    }
+  ],
+  "truth": {
+    "service": "inventory",
+    "accept": [
+      {
+        "change": "bad-deploy"
+      }
+    ]
+  },
+  "group": "priors"
+}

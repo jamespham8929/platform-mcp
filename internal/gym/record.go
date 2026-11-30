@@ -355,13 +355,10 @@ func (r *Recorder) applyChange(ctx context.Context, ns string, c Change) (Event,
 		Magnitude: 0.6,
 	}
 	ev.Source = c.Kind
+	prefix := map[string]string{KindDeploy: "deploy-", KindConfigChange: "config-", KindFeatureFlag: "flag-"}[c.Kind]
+	ev.ID = prefix + c.Service + "-" + id
 	switch c.Flag {
 	case "":
-		prefix := "deploy-"
-		if c.Kind == KindConfigChange {
-			prefix = "config-"
-		}
-		ev.ID = prefix + c.Service + "-" + id
 		ev.Metadata = map[string]string{"release": id}
 		// A new release always rolls the pods, the way a real deploy or
 		// config rollout does.
@@ -373,7 +370,6 @@ func (r *Recorder) applyChange(ctx context.Context, ns string, c Change) (Event,
 			return ev, err
 		}
 	default:
-		ev.ID = "flag-" + c.Service + "-" + id
 		ev.Metadata = map[string]string{"flag": c.Flag}
 		patch, _ := json.Marshal(map[string]any{"data": map[string]string{c.Flag: "on"}})
 		if _, err := r.Kube.Run(ctx, nil, "kubectl", "--context", r.KubeContext, "-n", ns,

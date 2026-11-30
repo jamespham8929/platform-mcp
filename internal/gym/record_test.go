@@ -305,7 +305,7 @@ func TestScenarioFilesAreValid(t *testing.T) {
 	for _, d := range defs {
 		groups[d.Group]++
 	}
-	assert.Equal(t, map[string]int{GroupTuning: 5, GroupHeldOut: 10, "held-out-2": 8}, groups)
+	assert.Equal(t, map[string]int{GroupTuning: 5, GroupHeldOut: 10, "held-out-2": 8, GroupPriors: 8}, groups)
 	for _, d := range defs {
 		// Every scenario must page on frontend, the only service the page
 		// rule in gym/shop.yaml watches.
@@ -333,12 +333,12 @@ func TestValidateCatchesMistakes(t *testing.T) {
 	ok := Definition{Name: "ok", PagedService: "frontend", Fault: &Fault{Type: FaultPodFailure, Service: "checkout"},
 		Truth: TruthDef{Service: "checkout", Accept: []Rule{{Service: "checkout"}}}}
 	for group, valid := range map[string]bool{"": true, "tuning": true, "held-out": true, "held-out-2": true, "held-out-12": true,
-		"held-out-1": false, "held-out-02": false, "heldout": false, "held-out-x": false} {
+		"priors": true, "held-out-1": false, "held-out-02": false, "heldout": false, "held-out-x": false, "prior": false} {
 		ok.Group = group
 		if valid {
 			assert.NoError(t, ok.Validate(), group)
 		} else {
-			assert.ErrorContains(t, ok.Validate(), "is not tuning, held-out or held-out-<n>", group)
+			assert.ErrorContains(t, ok.Validate(), "is not tuning, held-out, held-out-<n> or priors", group)
 		}
 	}
 }
@@ -409,6 +409,30 @@ func TestAConfigChangeGoesThroughHelm(t *testing.T) {
 	assert.Contains(t, helm, "--set podAnnotations.gym-release=000001 --set-json env="+env)
 	assert.Equal(t, []Rule{{Change: "timeout", EvidenceID: "event:config-checkout-000001"}}, rec.Truth.Accept)
 	assert.Equal(t, GroupHeldOut, rec.Definition.Group)
+}
+
+// A config change can also set a key in the flags ConfigMap. It is still a
+// config change, so its ID must not say flag.
+func TestAConfigChangeThroughAKeyIsStillAConfigChange(t *testing.T) {
+	f := newFake(time.Date(2026, 11, 25, 10, 0, 0, 0, time.UTC))
+	f.created = f.now.Add(-2 * time.Hour)
+	f.pageAfter = 0
+	srv := f.prometheus(t, "gym-x")
+	defer srv.Close()
+	d := Definition{
+		Name: "x", PagedService: "frontend", Group: GroupPriors,
+		Changes: []Change{
+			{Name: "bad", Kind: KindDeploy, Service: "checkout", Title: "checkout v2", Set: map[string]string{"failureRate": "0.3"}},
+			{Name: "key", AtSeconds: 10, Kind: KindConfigChange, Service: "checkout", Title: "checkout: config audit-log turned on", Flag: "audit-log"},
+		},
+		Truth: TruthDef{Service: "checkout", Accept: []Rule{{Change: "bad"}}},
+	}
+	require.NoError(t, d.Validate())
+	rec, err := newRecorder(f, srv.URL, t.TempDir()).Record(context.Background(), d)
+	require.NoError(t, err)
+
+	assert.Contains(t, strings.Join(f.calls, "\n"), `patch configmap flags --type merge -p {"data":{"audit-log":"on"}}`)
+	assert.Equal(t, []string{"event:config-checkout-000002"}, rec.Truth.Distractors)
 }
 
 func TestValidateChangeMechanisms(t *testing.T) {

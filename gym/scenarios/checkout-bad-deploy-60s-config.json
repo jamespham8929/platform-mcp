@@ -1,0 +1,34 @@
+{
+  "name": "checkout-bad-deploy-60s-config",
+  "description": "No chaos. checkout deploys a build that fails 30% of orders. A minute later, a harmless config change sets a key on checkout. Here the cause is the earlier change.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "bad-deploy",
+      "at_seconds": 0,
+      "kind": "deploy",
+      "service": "checkout",
+      "title": "checkout v3.6.0: new discount engine",
+      "set": {
+        "failureRate": "0.3"
+      }
+    },
+    {
+      "name": "harmless-config",
+      "at_seconds": 60,
+      "kind": "config_change",
+      "service": "checkout",
+      "title": "checkout: config trace-sampling turned on",
+      "flag": "trace-sampling"
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-deploy"
+      }
+    ]
+  },
+  "group": "priors"
+}

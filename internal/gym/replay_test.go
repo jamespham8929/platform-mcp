@@ -218,12 +218,14 @@ func TestScoreByGroup(t *testing.T) {
 		{Recording: Recording{Definition: Definition{Name: "a"}}},
 		{Recording: Recording{Definition: Definition{Name: "b", Group: GroupHeldOut}}},
 		{Recording: Recording{Definition: Definition{Name: "c", Group: GroupHeldOut}}},
+		{Recording: Recording{Definition: Definition{Name: "p", Group: GroupPriors}}},
 		{Recording: Recording{Definition: Definition{Name: "d", Group: "held-out-10"}}},
 		{Recording: Recording{Definition: Definition{Name: "e", Group: "held-out-2"}}},
 	}
-	graded := []eval.Graded{{Scenario: "a", Rank: 1}, {Scenario: "b", Rank: 1}, {Scenario: "c", Rank: 0}, {Scenario: "d", Rank: 0}, {Scenario: "e", Rank: 1}}
+	graded := []eval.Graded{{Scenario: "a", Rank: 1}, {Scenario: "b", Rank: 1}, {Scenario: "c", Rank: 0},
+		{Scenario: "p", Rank: 2}, {Scenario: "d", Rank: 0}, {Scenario: "e", Rank: 1}}
 	scores := ScoreByGroup("baseline", "", recs, graded)
-	require.Len(t, scores, 4)
+	require.Len(t, scores, 5)
 	assert.Equal(t, "baseline, tuning", scores[0].Setup)
 	assert.Equal(t, 1, scores[0].Scenarios)
 	assert.Equal(t, 1.0, scores[0].Top1)
@@ -231,5 +233,7 @@ func TestScoreByGroup(t *testing.T) {
 	assert.Equal(t, 0.5, scores[1].Top1)
 	assert.Equal(t, "baseline, held-out-2", scores[2].Setup)
 	assert.Equal(t, "baseline, held-out-10", scores[3].Setup)
+	// The priors set is not a held-out set, so it comes after all of them.
+	assert.Equal(t, "baseline, priors", scores[4].Setup)
 	assert.Len(t, ScoreByGroup("baseline", "", recs[:1], graded[:1]), 1)
 }

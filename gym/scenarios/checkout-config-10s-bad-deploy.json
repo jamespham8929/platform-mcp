@@ -1,0 +1,34 @@
+{
+  "name": "checkout-config-10s-bad-deploy",
+  "description": "No chaos. A harmless config change sets a key on checkout. Ten seconds later, checkout deploys a build that fails 30% of orders. Only the type of change and ten seconds tell the two apart.",
+  "paged_service": "frontend",
+  "changes": [
+    {
+      "name": "harmless-config",
+      "at_seconds": -10,
+      "kind": "config_change",
+      "service": "checkout",
+      "title": "checkout: config log-sampling turned on",
+      "flag": "log-sampling"
+    },
+    {
+      "name": "bad-deploy",
+      "at_seconds": 0,
+      "kind": "deploy",
+      "service": "checkout",
+      "title": "checkout v3.5.0: batch the inventory lookups",
+      "set": {
+        "failureRate": "0.3"
+      }
+    }
+  ],
+  "truth": {
+    "service": "checkout",
+    "accept": [
+      {
+        "change": "bad-deploy"
+      }
+    ]
+  },
+  "group": "priors"
+}
