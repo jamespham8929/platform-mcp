@@ -5,12 +5,14 @@ import (
 	"compress/gzip"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -74,6 +76,9 @@ func (f *fakeCluster) Run(_ context.Context, stdin []byte, name string, args ...
 		}
 		return nil, nil
 	case strings.HasPrefix(line, "helm upgrade"):
+		if err := checkAnnotations(args); err != nil {
+			return nil, err
+		}
 		if f.triggerAt.IsZero() {
 			f.triggerAt = f.now
 		}
@@ -95,6 +100,23 @@ func (f *fakeCluster) Run(_ context.Context, stdin []byte, name string, args ...
 			f.outcome, f.injected, f.now.Add(time.Hour).UTC().Format(time.RFC3339), f.now.Add(time.Hour).UTC().Format(time.RFC3339)), nil
 	}
 	return nil, nil
+}
+
+// checkAnnotations fails the way a real upgrade does when --set turns an
+// annotation into a number. Helm reads a value as an integer when it parses as
+// one and does not start with a zero.
+func checkAnnotations(args []string) error {
+	for i, a := range args[:len(args)-1] {
+		key, value, _ := strings.Cut(args[i+1], "=")
+		if a != "--set" || !strings.HasPrefix(key, "podAnnotations.") || strings.HasPrefix(value, "0") {
+			continue
+		}
+		if _, err := strconv.ParseInt(value, 10, 64); err == nil {
+			return errors.New("UPGRADE FAILED: json: cannot unmarshal number into Go struct field " +
+				"ObjectMeta.spec.template.metadata.annotations of type string")
+		}
+	}
+	return nil
 }
 
 func (f *fakeCluster) prometheus(t *testing.T, ns string) *httptest.Server {
@@ -186,7 +208,7 @@ func TestRecordAChaosScenario(t *testing.T) {
 		case strings.HasPrefix(c, "helm upgrade"):
 			order = append(order, "deploy")
 			assert.Contains(t, c, "helm upgrade checkout /charts/sample-service --kube-context kind-gym --namespace gym-x --reuse-values")
-			assert.Contains(t, c, "--set podAnnotations.gym-release=000002 --set a=1 --set b=2", "extra values come in a fixed order")
+			assert.Contains(t, c, "--set-string podAnnotations.gym-release=000002 --set a=1 --set b=2", "extra values come in a fixed order")
 		}
 	}
 	assert.Equal(t, []string{"flag", "fault", "deploy"}, order)
@@ -406,9 +428,31 @@ func TestAConfigChangeGoesThroughHelm(t *testing.T) {
 			helm = c
 		}
 	}
-	assert.Contains(t, helm, "--set podAnnotations.gym-release=000001 --set-json env="+env)
+	assert.Contains(t, helm, "--set-string podAnnotations.gym-release=000001 --set-json env="+env)
 	assert.Equal(t, []Rule{{Change: "timeout", EvidenceID: "event:config-checkout-000001"}}, rec.Truth.Accept)
 	assert.Equal(t, GroupHeldOut, rec.Definition.Group)
+}
+
+// About one release ID in twenty is all digits. The nightly gym failed on
+// those, because Helm passed the ID to Kubernetes as a number.
+func TestAReleaseIDOfOnlyDigitsStaysAString(t *testing.T) {
+	f := newFake(time.Date(2026, 11, 25, 10, 0, 0, 0, time.UTC))
+	f.created = f.now.Add(-2 * time.Hour)
+	f.pageAfter = 0
+	srv := f.prometheus(t, "gym-x")
+	defer srv.Close()
+	d := Definition{
+		Name: "x", PagedService: "frontend", Group: GroupPriors,
+		Changes: []Change{{Name: "bad", Kind: KindDeploy, Service: "inventory",
+			Title: "inventory v2", Set: map[string]string{"failureRate": "0.3"}}},
+		Truth: TruthDef{Service: "inventory", Accept: []Rule{{Change: "bad"}}},
+	}
+	require.NoError(t, d.Validate())
+	r := newRecorder(f, srv.URL, t.TempDir())
+	r.ID = func() string { return "775925" }
+	rec, err := r.Record(context.Background(), d)
+	require.NoError(t, err)
+	assert.Equal(t, []Rule{{Change: "bad", EvidenceID: "event:deploy-inventory-775925"}}, rec.Truth.Accept)
 }
 
 // A config change can also set a key in the flags ConfigMap. It is still a
