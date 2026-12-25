@@ -361,9 +361,11 @@ func (r *Recorder) applyChange(ctx context.Context, ns string, c Change) (Event,
 	case "":
 		ev.Metadata = map[string]string{"release": id}
 		// A new release always rolls the pods, the way a real deploy or
-		// config rollout does.
+		// config rollout does. The ID must go in with --set-string. About one
+		// ID in twenty is all digits, and --set turns those into a number,
+		// which Kubernetes rejects as an annotation.
 		args := []string{"upgrade", c.Service, r.Chart, "--kube-context", r.KubeContext, "--namespace", ns,
-			"--reuse-values", "--set", "podAnnotations.gym-release=" + id}
+			"--reuse-values", "--set-string", "podAnnotations.gym-release=" + id}
 		args = append(args, helmValues("--set", c.Set)...)
 		args = append(args, helmValues("--set-json", c.SetJSON)...)
 		if _, err := r.Kube.Run(ctx, nil, "helm", args...); err != nil {
